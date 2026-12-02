@@ -1,0 +1,15 @@
+﻿config,axis,num_nodes,payload_B,interval_s,channel_profile,buffering_mode,packets_sent,packets_received,pdr_pct,e2e_delay_mean_ms,e2e_delay_stddev_ms,e2e_delay_p99_ms,e2e_delay_max_ms,determinism_index_p99_mean,ran_mac_delay_ul_ms,harq_tx_attempts_ul,harq_err_1st_ul_pct,sinr_ul_mean_db,cqi_ul_mean,gnb_avg_served_rbs_ul,goodput_kbps,power_mean_per_node_mW,energy_per_delivered_pkt_mJ,energy_per_useful_byte_mJ
+Sim2_5G_Payload16B,Eixo_A_Payload,50,16,0.1,Padrao_LOS,Sem_Buffering,5000,5000,100.0,8.728,2.335,9.0,49.801,1.03,4.018,1.003,0.3,24.78,11.7,0.501,64.0,37.648,3.765,0.2353
+Sim2_5G_Payload16B,Eixo_A_Payload,100,16,0.1,Padrao_LOS,Sem_Buffering,10000,10000,100.0,9.028,4.135,37.0,77.249,4.1,4.016,1.0027,0.27,22.12,10.81,1.093,128.0,37.708,3.771,0.2357
+Sim2_5G_Payload32B,Eixo_A_Payload,50,32,0.1,Padrao_LOS,Sem_Buffering,5000,5000,100.0,8.728,2.335,9.0,49.801,1.03,4.018,1.003,0.3,24.78,11.7,0.501,128.0,37.697,3.77,0.1178
+Sim2_5G_Payload32B,Eixo_A_Payload,100,32,0.1,Padrao_LOS,Sem_Buffering,10000,10001,100.0,8.997,3.698,34.0,49.957,3.78,4.017,1.0029,0.29,22.13,10.81,1.103,256.03,37.812,3.781,0.1182
+Sim2_5G_Payload64B,Eixo_A_Payload,50,64,0.1,Padrao_LOS,Sem_Buffering,5000,5000,100.0,10.696,3.857,14.6,52.181,1.37,4.016,1.0026,0.26,24.8,11.7,0.662,256.0,40.062,4.006,0.0626
+Sim2_5G_Payload64B,Eixo_A_Payload,100,64,0.1,Padrao_LOS,Sem_Buffering,10000,10001,100.0,11.185,4.856,37.0,75.222,3.31,4.018,1.003,0.3,22.06,10.81,1.475,512.05,40.459,4.045,0.0632
+Sim2_5G_Payload128B,Eixo_A_Payload,50,128,0.1,Padrao_LOS,Sem_Buffering,5000,5000,100.0,14.809,2.732,20.64,54.641,1.39,4.019,1.0032,0.3,24.74,11.7,1.074,512.0,45.164,4.516,0.0353
+Sim2_5G_Payload128B,Eixo_A_Payload,100,128,0.1,Padrao_LOS,Sem_Buffering,10000,10002,100.0,15.077,4.216,43.0,86.944,2.85,4.021,1.0035,0.33,22.09,10.81,2.421,1024.2,45.229,4.522,0.0353
+Sim2_5G_Buffering128B_400ms,Eixo_A_Buffer,50,128,0.4,Padrao_LOS,Com_Buffering_4x32B,1250,1250,100.0,14.571,0.481,15.0,20.958,1.03,4.012,1.002,0.2,24.5,11.7,0.268,128.0,30.026,12.01,0.0938
+Sim2_5G_Buffering128B_400ms,Eixo_A_Buffer,100,128,0.4,Padrao_LOS,Com_Buffering_4x32B,2500,2500,100.0,14.681,2.109,19.6,51.802,1.34,4.026,1.0044,0.42,21.7,10.81,0.605,256.0,30.041,12.016,0.0939
+Sim2_5G_HeavyNLOS_32B,Eixo_B_NLOS,50,32,0.1,Metalico_NLOS,Sem_Buffering,5000,5001,100.0,9.212,3.078,20.0,52.574,2.17,4.085,1.0141,1.219,16.2,9.38,1.007,128.03,38.278,3.827,0.1196
+Sim2_5G_HeavyNLOS_32B,Eixo_B_NLOS,100,32,0.1,Metalico_NLOS,Sem_Buffering,10000,9881,98.81,10.431,4.87,37.0,86.998,3.55,4.149,1.0248,2.43,10.42,7.17,3.999,252.95,39.858,4.034,0.1261
+Sim2_5G_HeavyNLOS_64B,Eixo_B_NLOS,50,64,0.1,Metalico_NLOS,Sem_Buffering,5000,5000,100.0,12.193,4.679,32.0,55.712,2.62,4.154,1.0257,2.14,16.19,9.38,1.527,256.0,41.805,4.18,0.0653
+Sim2_5G_HeavyNLOS_64B,Eixo_B_NLOS,100,64,0.1,Metalico_NLOS,Sem_Buffering,10000,9801,98.01,13.222,5.029,38.0,69.705,2.87,4.171,1.0285,4.094,10.46,7.17,6.486,501.81,43.656,4.454,0.0696

@@ -1,0 +1,57 @@
+COMO RODAR - VÉRTICE LOCADORA BAN2 (LARAVEL)
+===========================================
+
+A versão principal está na pasta sistema_laravel.
+A pasta sistema guarda a implementação PHP anterior.
+
+1. REQUISITOS
+   PHP 8.3+, Composer 2 e PostgreSQL com pdo_pgsql habilitado no PHP.
+
+2. BANCO DE DADOS
+   Crie o database locadora no pgAdmin, se ainda não existir.
+   Execute nesta ordem:
+   a) parte2_Locadora_Veiculo_Victor_Herton\Trabalho\locadora.sql
+   b) funcoes_gatilhos_locadora_Herton_Victor(1).sql
+
+   Se o banco foi criado com a versão antiga de locadora.sql, antes de
+   povoar os dados execute, na pasta sistema_laravel:
+   php scripts/atualizar_veiculo_nome.php
+   O comando adiciona Veiculo.nome e preserva os registros existentes.
+
+   No computador atual, o esquema e os seis gatilhos já foram aplicados.
+   O banco também já contém 29 veículos, incluindo nove esportivos.
+   Não execute php artisan migrate: o SQL original é a fonte de verdade.
+
+3. DEPENDÊNCIAS E CONFIGURAÇÃO
+   Abra o PowerShell na pasta sistema_laravel e execute:
+   composer install
+
+   O arquivo .env local já está configurado neste computador. Em outro PC:
+   copie .env.example para .env, ajuste DB_HOST, DB_PORT, DB_DATABASE,
+   DB_USERNAME e DB_PASSWORD e execute php artisan key:generate.
+
+4. INICIAR A APLICAÇÃO
+   Na pasta sistema_laravel:
+   php artisan serve --host=127.0.0.1 --port=8000
+
+   Abra: http://127.0.0.1:8000
+
+5. POVOAR OUTRO BANCO (OPCIONAL)
+   Na pasta sistema_laravel:
+   php scripts/povoar_banco.php --dry-run
+   php scripts/povoar_banco.php
+
+   O primeiro comando valida e reverte. O segundo grava. Repetir a carga
+   não duplica os registros que ela criou.
+
+6. TESTES
+   Na pasta sistema_laravel:
+   php vendor/bin/phpunit -c phpunit.pgsql.xml --filter LocadoraTest
+
+   Os testes usam transação e rollback. Leia sistema_laravel\README.md
+   para a arquitetura, funcionalidades e limitações conhecidas.
+
+7. APRESENTAÇÃO
+   Leia "guia de apresentação.txt" na raiz do trabalho. Ele traz um roteiro
+   de demonstração com ações na interface e consultas de conferência no
+   pgAdmin para cada função e gatilho do banco.

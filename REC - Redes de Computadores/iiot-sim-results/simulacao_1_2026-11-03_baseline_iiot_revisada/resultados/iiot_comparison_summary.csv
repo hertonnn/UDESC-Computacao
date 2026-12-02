@@ -1,0 +1,17 @@
+technology,profile,num_nodes,n_reps,packets_sent,packets_received,delivery_ratio_pct,e2e_latency_mean_ms,e2e_latency_p99_ms,e2e_latency_max_ms,latency_source,power_per_node_mW,energy_per_pkt_mJ,energy_source,lora_collisions_gw,nr_harq_retx_per_pkt
+5G NR Privado (Standalone),5G (100 ms),10,1,1000,1000,100,8.551,,8.863,simulada (Simu5G),37.55,3.755,modelo analitico (P_TX/P_RX/P_IDLE),,0
+5G NR Privado (Standalone),5G (100 ms),25,1,2500,2500,100,8.633,,47.702,simulada (Simu5G),37.57,3.757,modelo analitico (P_TX/P_RX/P_IDLE),,0
+5G NR Privado (Standalone),5G (100 ms),50,1,5000,5000,100,8.803,,48.563,simulada (Simu5G),37.62,3.762,modelo analitico (P_TX/P_RX/P_IDLE),,0.003
+5G NR Privado (Standalone),5G (100 ms),100,1,10000,10000,100,8.997,,82.702,simulada (Simu5G),37.71,3.771,modelo analitico (P_TX/P_RX/P_IDLE),,0.0027
+5G NR Privado (Standalone),5G (1 s),10,1,100,100,100,8.551,,8.863,simulada (Simu5G),26.25,26.255,modelo analitico (P_TX/P_RX/P_IDLE),,0
+5G NR Privado (Standalone),5G (1 s),25,1,250,250,100,8.527,,8.863,simulada (Simu5G),26.25,26.255,modelo analitico (P_TX/P_RX/P_IDLE),,0
+5G NR Privado (Standalone),5G (1 s),50,1,500,500,100,8.542,,14.029,simulada (Simu5G),26.26,26.256,modelo analitico (P_TX/P_RX/P_IDLE),,0.002
+5G NR Privado (Standalone),5G (1 s),100,1,1000,1000,100,8.594,,14.687,simulada (Simu5G),26.26,26.263,modelo analitico (P_TX/P_RX/P_IDLE),,0.002
+LoRaWAN (Classe A + ADR),LoRaWAN (60 s),10,1,531,517,97.363465,118.57,,179.35,analitica (ToA + 15 ms),1.0593,73.76,simulada (FLoRa LoRaEnergyConsumer),4,
+LoRaWAN (Classe A + ADR),LoRaWAN (60 s),25,1,1285,1215,94.552529,144.16,,323.22,analitica (ToA + 15 ms),1.0837,80.27,simulada (FLoRa LoRaEnergyConsumer),24,
+LoRaWAN (Classe A + ADR),LoRaWAN (60 s),50,1,2317,2133,92.058697,220.46,,590.49,analitica (ToA + 15 ms),1.1214,94.63,simulada (FLoRa LoRaEnergyConsumer),109,
+LoRaWAN (Classe A + ADR),LoRaWAN (60 s),100,1,3497,3218,92.021733,544.28,,2153.11,analitica (ToA + 15 ms),1.2968,145.07,simulada (FLoRa LoRaEnergyConsumer),219,
+LoRaWAN (Classe A + ADR),LoRaWAN (300 s),10,1,226,224,99.115044,133.11,,179.35,analitica (ToA + 15 ms),0.2383,76.59,simulada (FLoRa LoRaEnergyConsumer),1,
+LoRaWAN (Classe A + ADR),LoRaWAN (300 s),25,1,543,539,99.263352,175.48,,323.22,analitica (ToA + 15 ms),0.2456,82.01,simulada (FLoRa LoRaEnergyConsumer),2,
+LoRaWAN (Classe A + ADR),LoRaWAN (300 s),50,1,1183,1148,97.04142,285.27,,590.49,analitica (ToA + 15 ms),0.312,97.82,simulada (FLoRa LoRaEnergyConsumer),8,
+LoRaWAN (Classe A + ADR),LoRaWAN (300 s),100,1,2018,1942,96.233895,762.56,,2153.11,analitica (ToA + 15 ms),0.4362,161.72,simulada (FLoRa LoRaEnergyConsumer),47,

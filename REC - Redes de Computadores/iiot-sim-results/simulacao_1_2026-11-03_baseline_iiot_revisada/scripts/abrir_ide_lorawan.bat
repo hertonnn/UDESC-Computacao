@@ -1,0 +1,3 @@
+@echo off
+echo Abrindo IDE Eclipse OMNeT++ - Workspace LoRaWAN (FLoRa)...
+wsl -d opp_env -- bash -ic "ide-lora"

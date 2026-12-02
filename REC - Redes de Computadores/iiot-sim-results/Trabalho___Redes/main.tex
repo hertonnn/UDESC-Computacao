@@ -1,0 +1,825 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+ 
+\usepackage[utf8]{inputenc}  
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single,
+        columns=fullflexible, keepspaces=true, showstringspaces=false}
+\newcommand{\saida}[1]{\begin{center}\fbox{\parbox{0.92\linewidth}{%
+    \textbf{[PENDENTE -- colar saída real]} #1}}\end{center}}
+
+% Números e tabelas de resultados gerados a partir dos CSVs da simulação
+% (scripts/gerar_tabelas_latex.py). Atualizar após cada nova execução.
+\input{resultados/macros_resultados}
+
+\sloppy
+
+% ===========================================================================
+
+\title{Uma Análise sobre Redes 5G Privadas para IIOT e Estudo Comparativo com a Tecnologia LoRaWAN}
+
+\author{Arthur B. Silva\inst{1}, André V. Trentini\inst{1} Herton S. e Silva\inst{1}, Mariana dos Santos\inst{1}}
+
+\address{Universidade do Estado de Santa Catarina\\
+Centro de Ciências Tecnológicas\\
+DCC - Departamento de Ciência da Computação
+}
+
+% ===========================================================================
+
+\begin{document} 
+
+\maketitle
+
+% ===========================================================================
+
+\section{Introdução} 
+
+\subsection{Contexto e Motivação}
+A indústria 4.0 realmente transforma o modo como vemos e estudamos o chão de fábrica, transformando em um sistema quase que ciberfísico, onde sensores, máquinas, estruturas e sistemas de gestão trocam dados por meio da Internet das Coisas Industrial (IIoT) \cite{wollschlaeger2017future, sisinni2018iiot}. Nesse ambiente, as redes sem fio permitem conectar ativos móveis e reconfigurar linhas de produção com um custo menor, e mais fácil. Mas também, precisam ser confiáveis, ter uma latência baixa e uma boa cobertura em um ambiente de difícil propagação de sinal, levando em conta as estruturas metálicas e obstruções que normalmente ocorrem nas fábricas.
+
+Além disso, os requisitos variam conforme o cenário necessário: o controle de processos exige comunicação de baixíssima latência e alta confiabilidade, enquanto o monitoramento prioriza o alcance e baixo consumo de energia. Assim, a questão central deste trabalho: qual tecnologia atende melhor o ambiente fabril?
+
+\subsection{Objetivo Geral e Específicos}
+
+\subsubsection{Objetivo Geral}
+
+Realizar um estudo comparativo, por meio de simulações no ambiente OMNeT++, sobre a utilização de redes 5G privadas e da tecnologia LoRaWAN aplicadas ao chão de fábrica e à logística interna de uma manufatura no contexto da Internet das Coisas Industriais (IIoT). A partir da avaliação de critérios e métricas como latência, vazão, alcance e cobertura em canal industrial, confiabilidade e eficiência energética, busca-se analisar o comportamento de ambas as abordagens em uma planta industrial delimitada. Dessa forma, o estudo visa definir as características e limitações de cada tecnologia, apontando seu desempenho em diferentes condições operacionais e estabelecendo qual infraestrutura ou combinação melhor suporta o fluxo de dados exigido por esse ambiente fabril.
+
+\subsubsection{Objetivos Específicos}
+
+Para atingir o objetivo geral, foram definidos os seguintes objetivos específicos:
+
+\begin{itemize}
+    \item \textbf{Especificar os requisitos de rede para IIoT:} definir os critérios e métricas críticas para o chão de fábrica e a logística interna, como latência, vazão útil, alcance, confiabilidade e consumo energético.
+    \item \textbf{Estruturar e documentar o ambiente de simulação:} configurar as pilhas Simu5G e FLoRa no simulador OMNeT++ sobre uma planta industrial padronizada de 1~km\textsuperscript{2} e elaborar manuais de instalação e de uso reprodutíveis.
+    \item \textbf{Simular e avaliar cenários industriais:} executar experimentos com ambas as tecnologias variando condições operacionais da rede, como densidade de sensores e características do ambiente fabril.
+    \item \textbf{Analisar resultados:} comparar o desempenho obtido com os requisitos definidos, mapeando as limitações de cada tecnologia e indicando qual infraestrutura melhor atende a cada ambiente de aplicação industrial.
+\end{itemize}
+
+\subsection{Justificativa}
+
+Com a consolidação da Indústria 4.0 e o aumento da digitalização promovidos por ela, os ambientes industriais apresentam cada vez mais uma grande demanda pela transmissão segura e confiável dos dados na rede \cite{ordonez2019}. Nesse contexto, a adoção da Internet das Coisas Industriais (IIoT) impõe a necessidade de infraestruturas de comunicação sem fio que suportem diferentes cenários, desde sistemas críticos, como aplicações que demandam baixa latência ou alta vazão, até o monitoramento de longo alcance.
+
+Diante dessa variedade, nenhuma tecnologia isolada tende a ser ótima para todos os cenários fabris \cite{mekki2019}. Portanto, é imprescindível desenvolver um estudo comparativo para confrontar o desempenho das alternativas existentes, como o 5G Privado e LoRaWAN, frente aos desafios reais de cobertura e tráfego do chão de fábrica \cite{aijaz2020}. Assim, é possível identificar quais tecnologias, ou a combinação entre elas fornece a infraestrutura mais adequada para integrar os dados operacionais de forma eficiente. 
+
+\subsection{Organização do Documento}
+
+Este documento está organizado em quatro partes principais. A seção 2 apresenta a fundamentação teórica, abordando a Indústria 4.0, o 5G privado, o LoRaWAN e os trabalhos relacionados. A seção 3 traz o manual de instalação das ferramentas de simulação, e a seção 4, o manual de uso, com a metodologia, a execução das simulações e a análise dos resultados. Por fim, a Seção 5 apresenta as conclusões e os trabalhos futuros. A estrutura completa é apresentada a seguir:
+
+\begin{itemize}
+    \item \textbf{1. Introdução}: contexto, objetivos, justificativa e organização.
+    \item \textbf{2. Fundamentação Teórica}
+    \begin{itemize}
+        \item Indústria 4.0 e IIoT; 5G e 5G privado; LoRa e LoRaWAN;
+        \item Protocolos envolvidos; estudos de caso; trabalhos relacionados.
+    \end{itemize}
+    \item \textbf{3. Manual de Instalação}
+    \begin{itemize}
+        \item Requisitos básicos; OMNeT++; Simu5G e INET; FLoRa e INET;
+        \item Análise de resultados; perguntas frequentes.
+    \end{itemize}
+    \item \textbf{4. Manual de Uso}
+    \begin{itemize}
+        \item Metodologia; implementação; coleta de resultados;
+        \item Análise de desempenho; perguntas frequentes.
+    \end{itemize}
+    \item \textbf{5. Conclusão}
+    \item \textbf{Referências e Apêndices}: scripts e arquivos de configuração.
+\end{itemize}
+
+\section{Fundamentação Teórica}
+
+\subsection{Indústria 4.0 e IIoT}
+
+O termo Indústria 4.0 surgiu no governo alemão para descrever a quarta revolução industrial, marcada pela integração de sistemas físicos de produção de fábricas e tecnologias digitais \cite{kagermann2013}. Sendo assim, as fábricas se tornaram mais inteligentes, eficazes e rápidas nos processos. As máquinas, produtos e sistemas de gestão passam a operar como sistemas físicos e digitais, trocando informações entre si e permitindo uma produção adaptada a cada ambiente \cite{kagermann2013, wollschlaeger2017future}.
+
+A Internet das Coisas Industrial (IIoT) é a base de tecnologia de toda essa transformação. Consiste na aplicação da Internet das Coisas (IoT) no ambiente fabril, conectando sensores, equipamentos, câmeras e demais equipamentos para aumentar a produtividade e eficiência da produção \cite{xu2018survey}. Diferentemente da IoT voltada ao consumidor, a IIoT demanda requisitos mais rigorosos de comunicação, como desempenho em tempo real, eficiência energética e segurança \cite{sisinni2018iiot}. Entre as principais aplicações industriais, destacam-se \cite{5gacia2019}:
+
+\begin{itemize}
+    \item \textbf{Monitoramento:} sensores acompanham continuamente
+    variáveis do processo e das máquinas, como temperatura, pressão e
+    vibração, enviando os dados a sistemas de supervisão;
+    \item \textbf{Manutenção preditiva:} a análise desses dados permite
+    identificar sinais de desgaste e prever falhas antes que ocorram,
+    reduzindo paradas não planejadas;
+    \item \textbf{Logística interna:} o rastreamento de materiais,
+    produtos e veículos autoguiados (AGVs) dentro da planta otimiza o
+    fluxo de produção e a gestão de estoques.
+\end{itemize}
+
+\subsection{5G e 5G Privado}
+
+\subsubsection{Histórico e Evolução}
+
+A primeira geração (1G) era apenas voz analógica; a 2G digitalizou as chamadas e introduziu mensagens de texto; a 3G trouxe acesso à internet móvel; e a 4G, com o LTE, consolidou a banda larga móvel. O 5G, porém, não é apenas uma evolução das demais gerações: além de maiores taxas de dados, foi projetado para atender ambientes com requisitos distintos, como a conexão massiva de dispositivos e comunicações críticas de baixa latência \cite{andrews2014, itu2015m2083}.
+
+Essa grande mudança chamou a atenção da indústria, dando origem às redes 5G privadas, que são também chamadas de redes não públicas (\textit{Non-Public Networks}, NPN). Uma rede privada é implantada dentro das instalações de uma organização, como um ambiente fabril. Ela oferece cobertura dedicada, uso exclusivo dos recursos e controle total sobre a rede \cite{aijaz2020, 5gacia2019npn}.
+
+\subsubsection{Arquitetura, Implantação e Serviços}
+
+A arquitetura 5G se divide em duas partes principais. A rede de acesso via rádio (RAN) é formada pelas estações base, chamadas \textit{gNodeB} (gNB), que se comunicam com os dispositivos por meio da interface aérea \textit{New Radio} (NR). Já o núcleo da rede (\textit{5G Core}, 5GC) é composto por funções responsáveis pelo controle e pelo tráfego de dados, como a UPF, que encaminha os pacotes dos usuários \cite{3gpp23501}. O 5G pode ser implantado no modo \textit{Non-Standalone} (NSA), em que o rádio é apoiado pelo núcleo do 4G, ou no modo \textit{Standalone} (SA), em que o RAN opera conectada a um 5GC nativo. Apenas o modo SA disponibiliza todos os recursos de 5G, por isso foi adotado nas simulações deste trabalho.
+
+Para as redes privadas, a 5G-ACIA define quatro formas de implantação, variando conforme o grau de compartilhamento com a operadora: rede totalmente isolada, com RAN e núcleo próprios; RAN compartilhada com núcleo próprio; RAN e plano de controle compartilhados; e rede hospedada na infraestrutura pública, por meio de uma fatia dedicada (\textit{network slicing}) \cite{5gacia2019npn}. Independentemente da forma de implantação, o 5G atende os três cenário de serviço \cite{itu2015m2083}:
+
+\begin{itemize}
+    \item \textbf{eMBB} (\textit{enhanced Mobile Broadband}): banda larga
+    com altas taxas de dados, para aplicações como vídeo em alta
+    resolução e realidade aumentada;
+    \item \textbf{URLLC} (\textit{Ultra-Reliable Low-Latency
+    Communications}): comunicações ultraconfiáveis e de baixíssima
+    latência, voltadas a aplicações críticas, como o controle de máquinas
+    e robôs;
+    \item \textbf{mMTC} (\textit{massive Machine-Type Communications}):
+    conexão de um grande número de dispositivos de baixo consumo, como
+    redes densas de sensores.
+\end{itemize}
+
+\subsection{LoRa e LoRaWAN}
+
+\subsubsection{Histórico e Evolução}
+
+As redes LPWAN (\textit{Low Power Wide Area Networks}) surgiram para suprir as lacunas deixadas pelas tecnologias de curto alcance (como Wi-Fi e Bluetooth) e pelas redes celulares tradicionais, que não atendiam às demandas das aplicações de IoT quando estas exigiam comunicação de longa distância com baixo consumo energético e taxas reduzidas de transferência de dados \cite{mekki2019, oliveira2018}. Diante disso, destaca-se o ecossistema formado pelas tecnologias LoRa e LoRaWAN, que frequentemente são confundidas, mas operam em camadas diferentes na cadeia de comunicação \cite{loraalliance_about}.
+
+O LoRa (\textit{Long Range}) refere-se exclusivamente à camada física \cite{oliveira2018}. Trata-se de uma técnica de modulação desenvolvida e patenteada pela empresa Semtech, que se baseia no espalhamento espectral por \textit{chirp} (\textit{Chirp Spread Spectrum} -- CSS), na qual a frequência da portadora varia linearmente ao longo do tempo, permitindo, além do longo alcance, o baixo consumo de potência \cite{sousa2025}. Vistas as configurações de transmissão do LoRa, a capacidade de alcance varia de acordo com as necessidades de cada projeto, podendo chegar a até 15~km em áreas rurais abertas e até 5~km em áreas urbanas com obstáculos \cite{oliveira2018, sousa2025}.
+
+Enquanto o LoRa cuida apenas da transmissão do sinal de rádio, o LoRaWAN (\textit{Long Range Wide Area Network}) é o protocolo aberto que organiza e gerencia a comunicação na rede \cite{loraalliance_about, oliveira2018}. Esse padrão é mantido pela \textit{LoRa Alliance} desde 2015 e define como os dispositivos finais se conectam com os servidores, como controlam as taxas de transmissão, a segurança dos dados e o acesso ao meio sem fio \cite{loraalliance_about, oliveira2018, sousa2025}. O LoRaWAN opera em faixas de frequência não licenciadas (ISM); por isso, a rede não precisa contratar operadoras de telecomunicações \cite{oliveira2018}. No Brasil, segue o padrão australiano (AU915), utilizando a faixa homologada pela Anatel \cite{sousa2025}.
+
+A Tabela~\ref{tab:comparacao_lora_lorawan} sintetiza as principais diferenças entre a tecnologia física do LoRa e o protocolo LoRaWAN.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação entre a camada física LoRa e o protocolo LoRaWAN}
+\label{tab:comparacao_lora_lorawan}
+\begin{tabular}{p{2.3cm} p{5.5cm} p{5.5cm}}
+\hline
+\textbf{Aspecto} & \textbf{LoRa (\textit{Long Range})} & \textbf{LoRaWAN (\textit{Long Range Wide Area Network})} \\
+\hline
+\textbf{Definição} & Tecnologia de camada física (PHY) que emprega espalhamento espectral para modular sinais de rádio com baixo consumo e longo alcance \cite{loraalliance_about}. & Especificação aberta de camada de enlace (MAC) e arquitetura que estrutura o tráfego entre os nós e os servidores \cite{loraalliance_about}. \\
+\hline
+\textbf{Função} & Viabilizar o envio robusto de pacotes em grandes distâncias por meio da modulação \textit{Chirp Spread Spectrum} (CSS) \cite{loraalliance_about}. & Controlar o acesso ao meio, a troca de mensagens, o ajuste de taxas de dados e a autonomia energética dos dispositivos \cite{loraalliance_about}. \\
+\hline
+\textbf{Escopo} & Atua estritamente nas propriedades físicas da onda de rádio e na forma como os bits são propagados pelo ar \cite{loraalliance_about}. & Engloba a pilha lógica da rede, abarcando o roteamento dos pacotes, o gerenciamento dos nós e a integração com aplicações \cite{loraalliance_about}. \\
+\hline
+\textbf{Componentes} & Transceptores e circuitos integrados (\textit{chipsets}) responsáveis por emitir e captar os sinais de radiofrequência com eficiência energética \cite{loraalliance_about}. & Dispositivos finais (\textit{end-devices}), \textit{gateways}, servidor de rede (\textit{Network Server}) e servidor de aplicação (\textit{Application Server}) \cite{loraalliance_about}. \\
+\hline
+\textbf{Segurança} & Inexistente na camada física, restringindo-se à transmissão bruta do sinal \cite{loraalliance_about}. & Nativa no protocolo, provendo autenticação mútua e criptografia ponta a ponta para assegurar privacidade e integridade \cite{loraalliance_about}. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Arquitetura e Funcionamento}
+
+A arquitetura de uma rede LoRaWAN estrutura-se no formato de topologia estrela estendida (\textit{star-of-stars}), composta por quatro elementos principais, conforme ilustrado na Figura~\ref{fig:arquitetura_lorawan} \cite{loraalliance_about}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{arquitetura_lorawan.png}
+\caption{Arquitetura de uma rede LoRaWAN de \cite{loraalliance_about}.}
+\label{fig:arquitetura_lorawan}
+\end{figure}
+
+
+\begin{itemize}
+    \item \textbf{Dispositivos finais (\textit{End-Devices}):} sensores ou atuadores alimentados por bateria que realizam a coleta das variáveis de ambiente ou operacionais e transmitem os quadros via enlace de rádio LoRa \cite{sousa2025}.
+    \item \textbf{\textit{Gateways} (concentradores):} estações intermediárias equipadas com concentradores que recebem simultaneamente pacotes de diversos dispositivos finais pela interface aérea LoRa e os encaminham ao servidor de rede por meio de um \textit{backhaul} IP convencional, atuando como pontes transparentes sem camada IP no rádio \cite{loraalliance_about}.
+    
+    \item \textbf{Servidor de Rede (\textit{Network Server}):} núcleo de gerenciamento da rede responsável por filtrar pacotes duplicados recebidos por diversos \textit{gateways}, verificar a integridade das mensagens, rotear os quadros ao servidor de aplicação e controlar os parâmetros de rádio dos nós \cite{sousa2025}.
+    
+    \item \textbf{Servidor de Aplicação (\textit{Application Server}):} responsável por descriptografar a carga útil (\textit{payload}) da aplicação, processar os dados recebidos e disponibilizá-los ao usuário final \cite{sousa2025}.
+\end{itemize}
+
+Para gerenciar o consumo energético, o LoRaWAN define três classes operacionais (A, B e C), sendo a \textbf{Classe A} obrigatória e utilizada nas simulações deste trabalho, pois oferece maior economia de bateria \cite{loraalliance_about, sousa2025}. Nessa classe, o nó final inicia a comunicação enviando um pacote (\textit{uplink}), abre duas curtas janelas para recepção (\textit{downlink}) e retorna ao modo de suspensão (\textit{sleep}) \cite{loraalliance_about}.
+
+O desempenho do enlace é regulado pelo \textbf{Fator de Espalhamento (\textit{Spreading Factor} -- SF)}, configurável entre 7 e 12, o qual define o compromisso entre alcance e taxa de dados da seguinte forma: valores maiores ampliam a cobertura, mas reduzem a velocidade e elevam o tempo de transmissão e o gasto energético, permitindo ainda que sinais com SFs distintos coexistam no mesmo canal sem interferência \cite{oliveira2018, sousa2025}. Para otimizar esse ajuste dinamicamente, o protocolo utiliza a \textbf{Taxa de Dados Adaptativa (\textit{Adaptive Data Rate} -- ADR)}, um mecanismo no qual o servidor de rede monitora a qualidade do sinal e reduz automaticamente o SF e a potência dos nós mais próximos ao \textit{gateway} \cite{sousa2025}.
+
+\subsection{Protocolos envolvidos}
+
+Nessa seção serão apresentadas as pilhas de protocolos das duas tecnologias analisadas, com foco no plano de usuário, responsável pelo transporte dos dados dos sensores.
+
+No 5G, os dados percorrem a pilha do rádio NR, formada pela camada física e pelas subcamadas de enlace MAC, RLC, PDCP e SDAP \cite{3gpp38300}. A camada física usa modulação OFDM, enquanto a MAC realiza escalonamento dos recursos de rádio e as retransmissões rápidas por meio do HARQ (\textit{Hybrid Automatic Repeat Request}). A RLC trata a segmentação e a correção de erros, a PDCP realiza a compressão de cabeçalhos e a criptografia, e a SDAP associa os pacotes aos fluxos de qualidade de serviço do 5GC. Entre a gNB e a UPF, os pacotes são encapsulados em túneis GTP-U e, a partir da UPF, seguem como tráfego IP convencional até o servidor de aplicação \cite{3gpp23501}.
+
+No LoRaWAN, a pilha é mais simples. A camada física LoRa utiliza modulação por espalhamento espectral em chirp (CSS), e sobre ela opera a camada MAC definida pela LoRa Alliance \cite{lorawan2018}. Cada quadro carrega um cabeçalho MAC, um cabeçalho de quadro com o endereço do dispositivo e um contador, a porta de aplicação e um código de integridade (MIC), somando ao menos 13 bytes além do payload. Não há camada de IP no enlace de rádio: o gateway apenas recebe os quadros e os encaminha ao servidor de rede por meio de uma conexão IP convencional
+\cite{lorawan2018}. A Tabela~\ref{tab:pilhas} resume as duas pilhas.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação entre as pilhas de protocolos do 5G e do LoRaWAN}
+\label{tab:pilhas}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Camada} & \textbf{5G NR} & \textbf{LoRaWAN} \\ \hline
+Aplicação  & Aplicação IIoT             & Aplicação IIoT \\ \hline
+Transporte/Rede & UDP/IP (GTP-U até a UPF) & IP apenas entre gateway e servidor \\ \hline
+Enlace     & SDAP, PDCP, RLC e MAC      & LoRaWAN MAC (Classe A) \\ \hline
+Física     & NR (OFDM)                  & LoRa (CSS) \\ \hline
+\end{tabular}
+\end{table}
+
+Nas simulações deste trabalho, a camada de aplicação envia os dados diretamente sobre UDP, no 5G, e diretamente sobre a camada MAC LoRaWAN, no LoRaWAN, sem o uso de protocolos de mensageria como o MQTT, de modo que as métricas refletem apenas o desempenho das redes avaliadas.
+
+\subsection{Estudos de Caso e Requisitos das Aplicações}
+\label{sec:requisitos}
+
+As aplicações industriais descritas na Seção 2.1 impõem requisitos de comunicação muito diferentes entre si. A especificação 3GPP TS 22.104 \cite{3gpp22104} e os documentos da 5G-ACIA \cite{5gacia2019} organizam esses requisitos por caso de uso, considerando principalmente o intervalo entre mensagens (periodicidade), a latência máxima tolerada, a disponibilidade do serviço e o tamanho típico das mensagens. A Tabela~\ref{tab:requisitos} resume os casos de uso considerados neste trabalho e a forma como cada um é representado nas simulações.
+
+% TODO: conferir os valores de periodicidade e disponibilidade nas tabelas 5.2-1 e 5.3-1 da TS 22.104
+\begin{table}[ht]
+\centering
+\caption{Casos de uso industriais, ordem de grandeza dos requisitos e representação nas simulações}
+\label{tab:requisitos}
+\footnotesize
+\begin{tabular}{|p{2.6cm}|p{2.6cm}|p{2.4cm}|p{2.2cm}|p{3.4cm}|}
+\hline
+\textbf{Caso de uso} & \textbf{Exemplos} & \textbf{Periodicidade / latência} & \textbf{Alimentação} & \textbf{Representação na simulação} \\ \hline
+Controle de movimento & Robôs, máquinas-ferramenta, intertravamento & 0,5 a 2~ms, disponibilidade $\geq$ 99,9999\% & Rede elétrica & Não simulado (fora do alcance do cenário de célula única com tráfego periódico) \\ \hline
+Robôs móveis e AGVs & Navegação, coordenação de frota, logística interna & 1 a 100~ms, conforme a função & Bateria recarregável & Referência para a latência do 5G (perfil de 100~ms) \\ \hline
+Monitoramento de condição de alta taxa & Vibração, acústica, qualidade & 100~ms a 1~s & Rede elétrica ou bateria & 5G com envio a cada 100~ms e 1~s \\ \hline
+Telemetria de baixa taxa & Temperatura, pressão, nível de tanque, medidores & 1 a 15~min & Bateria (anos) & LoRaWAN com intervalo médio de 60~s e 300~s \\ \hline
+\end{tabular}
+\end{table}
+
+Os dois extremos da tabela mostram por que uma única tecnologia dificilmente atende toda a planta: o controle de movimento exige latências da ordem de milissegundos e disponibilidade muito alta, o que só redes com acesso escalonado e espectro dedicado conseguem oferecer; já a telemetria de baixa taxa tolera atrasos de segundos, mas exige que sensores a bateria operem por anos sem manutenção, requisito em que as LPWAN se destacam \cite{mekki2019, ballerini2020}.
+
+\subsection{Trabalhos Relacionados}
+\label{sec:relacionados}
+
+A comparação entre uma LPWAN em espectro não licenciado e uma rede celular em espectro dedicado exige cuidado metodológico, para que uma tecnologia não seja avaliada fora de suas condições normais de operação. Os trabalhos a seguir fundamentam as escolhas feitas neste estudo.
+
+Slabicki, Premsankar e Di Francesco \cite{slabicki2018} desenvolveram o FLoRa, o modelo de LoRaWAN para OMNeT++ utilizado neste trabalho, e mostraram que avaliar redes LoRa com modelos de propagação em espaço livre ou com fatores de espalhamento fixos distorce tanto a capacidade da rede quanto o consumo dos nós. Os autores propõem o modelo de propagação log-normal com sombreamento, com expoente de perda $\gamma = 2{,}08$, desvio padrão $\sigma = 3{,}57$~dB e distância de referência $d_0 = 40$~m, e avaliam o mecanismo de ADR no servidor de rede. Esses parâmetros e o ADR foram adotados nas simulações deste trabalho.
+
+Nardini et al. \cite{nardini2020} apresentam o Simu5G, biblioteca do OMNeT++ que modela a pilha 5G NR de ponta a ponta, da interface de rádio ao núcleo da rede. O trabalho destaca a importância de avaliar a latência fim-a-fim e o comportamento das camadas MAC e de retransmissão, e não apenas a capacidade do enlace de rádio. Em linha com os requisitos da TS 22.104 \cite{3gpp22104}, este estudo reporta, além da latência média, o atraso de acesso na camada MAC, as retransmissões HARQ e os valores extremos da latência, que são os que determinam se uma aplicação de tempo real é atendida.
+
+Ballerini et al. \cite{ballerini2020} compararam experimentalmente NB-IoT e LoRaWAN em aplicações industriais. Dois princípios desse trabalho foram adotados aqui: manter igual o tamanho da mensagem na camada de aplicação, para que o peso dos cabeçalhos de cada pilha seja contabilizado, e avaliar a energia sob duas perspectivas complementares, a potência média, que determina a autonomia da bateria, e a energia por pacote entregue, que indica o custo de cada informação útil.
+
+Vejlgaard et al. \cite{vejlgaard2017} compararam a cobertura e a capacidade de Sigfox, LoRa, GPRS e NB-IoT sobre a mesma área geográfica. Seguindo essa abordagem, as duas tecnologias foram simuladas com os sensores exatamente nas mesmas posições, mas cada uma no seu regime de operação típico, respeitando as restrições regulatórias e de projeto de cada padrão.
+
+Por fim, Mekki et al. \cite{mekki2019} e Sinha, Wei e Hwang \cite{sinha2017} comparam qualitativamente tecnologias LPWAN e celulares e concluem que elas são complementares, cada uma adequada a uma faixa de aplicações. Esse é também o enfoque deste trabalho: em vez de apontar um vencedor único, busca-se mapear em que condições cada tecnologia atende aos requisitos da Tabela~\ref{tab:requisitos}.
+
+\section{Manual de Instalação}
+
+Este manual descreve a preparação do ambiente utilizado nas simulações. O
+OMNeT++ é o simulador de eventos discretos que serve de base para todo o
+trabalho. Sobre ele opera o INET, biblioteca que implementa os protocolos
+de rede convencionais (IP, UDP, mobilidade, rádio), e, sobre o INET, os
+dois modelos específicos: o Simu5G, para a rede 5G, e o FLoRa, para a
+rede LoRaWAN. Como o Simu5G e o FLoRa exigem versões diferentes do INET,
+a instalação é gerenciada pelo \textit{opp\_env}, que utiliza o
+gerenciador de pacotes Nix para manter cada conjunto de versões isolado
+em um \textit{workspace} próprio. Todo o ambiente é executado no Windows
+por meio do WSL2, e os resultados são processados com scripts em Python.
+
+\subsection{Requisitos Básicos}
+
+A Tabela~\ref{tab:versoes} apresenta as versões utilizadas.
+
+\begin{table}[ht]
+\centering
+\caption{Ferramentas e versões utilizadas}
+\label{tab:versoes}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Ferramenta} & \textbf{Versão} \\ \hline
+Sistema operacional & Windows 11 % TODO: confirmar versão com o André
+\\ \hline
+WSL & WSL2, versão 2.4.4 ou superior \\ \hline
+Distribuição Linux & Imagem oficial \textit{opp\_env} para WSL \\ \hline
+OMNeT++ & 6.5.0 \\ \hline
+INET (\textit{workspace} 5G) & 4.7.0 \\ \hline
+Simu5G & 1.8.0 \\ \hline
+INET (\textit{workspace} LoRaWAN) & 4.6.0 \\ \hline
+FLoRa & 1.3.2 \\ \hline
+Python & 3.x, com NumPy, pandas e Matplotlib % TODO: versão exata
+\\ \hline
+\end{tabular}
+\end{table}
+
+O primeiro passo é verificar a versão do WSL instalada no Windows. Em um
+terminal do PowerShell, execute:
+
+\begin{lstlisting}
+wsl --version
+\end{lstlisting}
+
+\saida{Saída do \texttt{wsl --version}, mostrando a versão do WSL (2.4.4 ou superior).}
+
+Caso a versão seja anterior à 2.4.4, ela pode ser atualizada com o
+comando \texttt{wsl --update}.
+
+\subsection{OMNeT++}
+
+No Windows, a forma recomendada de instalar o OMNeT++ é por meio da
+imagem WSL do \textit{opp\_env}, disponibilizada no repositório oficial
+do projeto. Após baixar o arquivo \texttt{opp\_env.wsl}, basta abri-lo
+para que a distribuição seja instalada; na primeira execução, deve-se
+escolher a opção de instalação manual. % TODO: confirmar com o André se foi este o procedimento
+
+Com a distribuição instalada, o terminal do \textit{opp\_env} pode ser
+aberto com:
+
+\begin{lstlisting}
+wsl -d opp_env
+\end{lstlisting}
+
+Dentro dele, ativa-se o Nix e o ambiente Python onde o \textit{opp\_env}
+está instalado, e lista-se os pacotes disponíveis:
+
+\begin{lstlisting}
+source ~/.nix-profile/etc/profile.d/nix.sh
+source ~/.venv/bin/activate
+opp_env list
+\end{lstlisting}
+
+\saida{Trecho da saída do \texttt{opp\_env list}, mostrando os pacotes \texttt{simu5g} e \texttt{flora}.}
+
+Com o \textit{opp\_env}, o OMNeT++ não precisa ser instalado
+separadamente: ao instalar um modelo, a ferramenta baixa e compila
+automaticamente a versão do OMNeT++ e do INET exigida por ele. As
+dependências de cada modelo podem ser consultadas com:
+
+\begin{lstlisting}
+opp_env info simu5g-1.8.0
+opp_env info flora-1.3.2
+\end{lstlisting}
+
+\saida{Saída dos dois comandos \texttt{opp\_env info}, mostrando as versões de OMNeT++ e INET exigidas.}
+
+\subsection{Simu5G e INET}
+
+Para a rede 5G, cria-se um \textit{workspace} dedicado, que é
+inicializado e recebe a instalação do Simu5G, do INET 4.7.0 e do
+OMNeT++ 6.5.0:
+
+\begin{lstlisting}
+mkdir -p ~/iiot-sim/workspace-5g
+cd ~/iiot-sim/workspace-5g
+opp_env init
+opp_env install simu5g-1.8.0
+\end{lstlisting}
+
+\saida{Saída do \texttt{opp\_env install simu5g-1.8.0} (pode ser apenas o início e o final, mostrando a compilação concluída).}
+
+Ao final, o \textit{workspace} contém uma pasta para cada componente.
+A instalação pode ser verificada listando o diretório e consultando a
+versão do OMNeT++ dentro do ambiente:
+
+\begin{lstlisting}
+ls
+opp_env run simu5g-1.8.0 -c 'opp_run -v'
+\end{lstlisting}
+
+\saida{Saída do \texttt{ls} (pastas \texttt{omnetpp-6.5.0}, \texttt{inet-4.7.0} e \texttt{simu5g-1.8.0}) e do \texttt{opp\_run -v}.}
+
+\subsection{FLoRa e INET}
+
+O mesmo procedimento é repetido para a rede LoRaWAN, em um segundo
+\textit{workspace}, que recebe o FLoRa e o INET 4.6.0:
+
+\begin{lstlisting}
+mkdir -p ~/iiot-sim/workspace-lorawan
+cd ~/iiot-sim/workspace-lorawan
+opp_env init
+opp_env install flora-1.3.2
+ls
+\end{lstlisting}
+
+\saida{Saída do \texttt{opp\_env install flora-1.3.2} e do \texttt{ls} (pastas \texttt{omnetpp-6.5.0}, \texttt{inet-4.6.0} e \texttt{flora-1.3.2}).}
+
+Para a Simulação 2, o FLoRa recebeu uma modificação no arquivo
+\texttt{LoRaTransmitter.cc}, que passou a calcular o tempo de transmissão
+(\textit{Time-on-Air}) de acordo com o tamanho real de cada pacote. A
+alteração é aplicada pelo script \texttt{patch\_flora\_payload.py}
+(Apêndice) e, em seguida, o FLoRa é recompilado:
+
+\begin{lstlisting}
+python3 ~/iiot-sim/patch_flora_payload.py
+cd ~/iiot-sim/workspace-lorawan
+opp_env run flora-1.3.2 -c 'cd flora-1.3.2 && make'
+\end{lstlisting}
+% TODO: confirmar com o André o comando usado para recompilar o FLoRa
+
+\saida{Saída do script (\texttt{Patched LoRaTransmitter.cc successfully.}) e final da recompilação.}
+
+\subsection{Análise de Resultados}
+
+Os arquivos de resultado das simulações são processados por scripts em
+Python, que calculam as métricas e geram os gráficos. São utilizadas as
+bibliotecas NumPy, para os cálculos numéricos, pandas, para a leitura e
+organização dos dados em tabelas, e Matplotlib, para a geração dos
+gráficos. Elas são instaladas no mesmo ambiente virtual do
+\textit{opp\_env}:
+
+\begin{lstlisting}
+source ~/.venv/bin/activate
+pip install numpy pandas matplotlib
+python3 -c "import numpy, pandas, matplotlib; print(numpy.__version__, pandas.__version__, matplotlib.__version__)"
+\end{lstlisting}
+
+\saida{Saída do último comando, com as versões das três bibliotecas.}
+
+\subsection{Perguntas Frequentes}
+
+\begin{itemize}
+    \item \textbf{A imagem do \textit{opp\_env} não abre no Windows.}
+    Verifique se o WSL está na versão 2.4.4 ou superior com
+    \texttt{wsl --version} e atualize-o com \texttt{wsl --update}.
+
+    \item \textbf{O terminal retorna \texttt{opp\_env: command not found}.}
+    O Nix e o ambiente virtual não foram ativados na sessão. Execute os
+    dois comandos \texttt{source} apresentados na Seção 3.2.
+
+    \item \textbf{Por que usar dois \textit{workspaces}?}
+    O Simu5G 1.8.0 depende do INET 4.7.0, enquanto o FLoRa 1.3.2 depende
+    do INET 4.6.0. Instalá-los no mesmo \textit{workspace} geraria
+    conflito entre as versões.
+
+    \item \textbf{Os comandos \texttt{opp\_run} não são encontrados.}
+    Os pacotes instalados pelo \textit{opp\_env} só ficam disponíveis
+    dentro dos comandos \texttt{opp\_env shell} ou \texttt{opp\_env run}.
+
+    \item \textbf{A instalação demora muito.}
+    O \textit{opp\_env} compila o OMNeT++, o INET e o modelo a partir do
+    código-fonte, o que pode levar bastante tempo na primeira instalação.
+
+    \item \textbf{O script de modificação do FLoRa retorna
+    \texttt{Unexpected content in LoRaTransmitter.cc}.}
+    A versão instalada do FLoRa não é a 1.3.2 ou o arquivo já foi
+    alterado manualmente. Se o script indicar que o arquivo já está
+    modificado, nenhuma ação é necessária.
+\end{itemize}
+
+% ===========================================================================
+
+\section{Manual de Uso}
+\label{sec:uso}
+
+Esta seção descreve como o experimento foi planejado, como as simulações são configuradas e executadas, como os resultados são coletados e, por fim, apresenta a análise de desempenho das duas tecnologias.
+
+\subsection{Metodologia}
+\label{sec:metodologia}
+
+\subsubsection{Cenário}
+
+O cenário representa uma planta industrial de $1000 \times 1000$~m (1~km\textsuperscript{2}) com uma única estação base no centro, em $(500, 500)$~m: o gNodeB, na rede 5G, e o gateway, na rede LoRaWAN. Os sensores são estáticos e distribuídos em uma espiral áurea entre 40~m e 479~m da estação base, gerada de forma reprodutível pelo script do Apêndice~\ref{ap:generate}. As duas redes usam exatamente as mesmas coordenadas \cite{vejlgaard2017}. Para avaliar o efeito da densidade, são simulados cenários com $N = 10$, 25, 50 e 100 sensores, sempre utilizando os $N$ primeiros pontos da espiral; assim, o raio ocupado cresce com $N$, chegando a 176~m, 258~m, 350~m e 479~m, respectivamente. A Figura~\ref{fig:topologia} mostra a topologia com os 100 sensores.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figuras/fig1_topologia_planta_iiot.png}
+\caption{Topologia da planta simulada. As cores indicam o fator de espalhamento inicial atribuído a cada sensor LoRaWAN antes da atuação do ADR.}
+\label{fig:topologia}
+\end{figure}
+
+Todos os sensores enviam mensagens de 32~bytes na camada de aplicação \cite{ballerini2020}. Cada tecnologia é avaliada com dois perfis de tráfego compatíveis com o seu uso típico (Tabela~\ref{tab:requisitos}): no 5G, envio periódico a cada 100~ms (10~Hz) e a cada 1~s (1~Hz); no LoRaWAN, envio com intervalo exponencial de média 60~s e 300~s. Combinando duas tecnologias, dois perfis e quatro densidades, obtêm-se 16 cenários. A Tabela~\ref{tab:parametros} resume os parâmetros.
+
+\begin{table}[ht]
+\centering
+\caption{Parâmetros das simulações}
+\label{tab:parametros}
+\footnotesize
+\begin{tabular}{|p{3.0cm}|p{5.2cm}|p{5.2cm}|}
+\hline
+\textbf{Parâmetro} & \textbf{5G privado (Simu5G 1.8.0)} & \textbf{LoRaWAN (FLoRa 1.3.2)} \\ \hline
+Rede simulada & \texttt{SingleCell\_Standalone} (NR SA) & \texttt{LoRaNetworkTest} (Classe A) \\ \hline
+Sensores & 10, 25, 50 e 100 \texttt{NrUe} estáticos & 10, 25, 50 e 100 \texttt{LoRaNode} estáticos \\ \hline
+Aplicação & 32~B sobre UDP (\texttt{UdpBasicApp} $\rightarrow$ \texttt{UdpSink}) & 32~B (\texttt{SimpleLoRaApp}) + 13~B de cabeçalho LoRaWAN \\ \hline
+Tráfego & Periódico: 100~ms e 1~s & Exponencial: média de 60~s e 300~s \\ \hline
+Rádio & 50 RBs; UE a 23~dBm; gNodeB a 40~dBm; BLER alvo de 1\% & EU868; BW de 125~kHz; CR 4/5; SF7 a SF12; potência inicial de 14~dBm \\ \hline
+Canal & Modelo padrão do Simu5G & Log-normal com sombreamento: $\gamma = 2{,}08$, $\sigma = 3{,}57$~dB, $d_0 = 40$~m \cite{slabicki2018} \\ \hline
+Acesso ao meio & Escalonamento dinâmico pelo gNodeB e HARQ & ALOHA (Classe A) e ADR (método \textit{avg}) no nó e no servidor \\ \hline
+Duração & 32~s, dos quais 2~s de aquecimento & 3600~s (60~s) e 7200~s (300~s) \\ \hline
+Repetições & 5 por cenário & 5 por cenário \\ \hline
+\end{tabular}
+\end{table}
+
+Duas escolhas da tabela merecem justificativa. A primeira é a banda: o FLoRa modela os parâmetros da banda europeia EU868, e por isso as simulações a utilizam, embora no Brasil o plano de frequências do LoRaWAN seja o AU915 (Seção 2.3). A consequência mais relevante é regulatória: na EU868 cada sub-banda limita a ocupação do canal por um dispositivo a 1\% do tempo (\textit{duty cycle}), enquanto o AU915 segue outras regras de ocupação; as conclusões sobre esse limite valem, portanto, para a EU868. % TODO: confirmar se o FLoRa 1.3.2 permite configurar o AU915
+A segunda é o canal: o 5G usa o modelo de propagação padrão do Simu5G, e não um modelo específico de fábrica, enquanto o LoRaWAN usa o modelo log-normal de \cite{slabicki2018}. Como os modelos são diferentes, a simulação compara o comportamento de cada tecnologia com a densidade e o tráfego, mas não permite comparar diretamente a cobertura das duas.
+
+\subsubsection{Métricas}
+
+As métricas avaliadas, alinhadas aos requisitos da Seção~\ref{sec:requisitos}, são:
+
+\begin{itemize}
+    \item \textbf{Taxa de entrega:} razão entre pacotes recebidos no servidor e pacotes enviados pelos sensores (PDR, no 5G). No LoRaWAN, as perdas são separadas por causa: colisão no gateway ou sinal abaixo da sensibilidade do receptor.
+    \item \textbf{Latência fim-a-fim:} tempo entre o envio pela aplicação do sensor e a recepção no servidor, reportada pela média, pelo percentil 99 (P99) e pelo valor máximo, além do atraso de acesso na camada MAC no 5G.
+    \item \textbf{Potência média por sensor:} energia consumida pelo rádio dividida pelo tempo simulado; determina a autonomia da bateria, estimada para uma pilha AA de lítio-cloreto de tionila de 2400~mAh e 3,6~V (31.104~J).
+    \item \textbf{Energia por pacote entregue:} energia total consumida pelos sensores dividida pelo número de pacotes recebidos \cite{ballerini2020}.
+    \item \textbf{Uso de recursos:} ocupação média dos blocos de recursos (RBs) de uplink no 5G e distribuição final dos fatores de espalhamento após o ADR no LoRaWAN.
+\end{itemize}
+
+Nem todas as métricas são obtidas diretamente dos simuladores. A Tabela~\ref{tab:origem} indica a origem de cada uma; essa distinção é importante na leitura das comparações entre as tecnologias.
+
+\begin{table}[ht]
+\centering
+\caption{Origem das métricas em cada simulador}
+\label{tab:origem}
+\footnotesize
+\begin{tabular}{|p{3.0cm}|p{5.2cm}|p{5.2cm}|}
+\hline
+\textbf{Métrica} & \textbf{5G privado} & \textbf{LoRaWAN} \\ \hline
+Taxa de entrega & Simulada & Simulada \\ \hline
+Latência & Simulada (média, P99 e máximo) & Analítica: tempo no ar + 15~ms de \textit{backhaul} \\ \hline
+Potência e energia & Analítica: modelo de estados do rádio aplicado à atividade da camada MAC simulada & Simulada (modelo de energia do FLoRa) \\ \hline
+Colisões e sensibilidade & -- & Simuladas \\ \hline
+HARQ, SINR e RBs & Simulados & -- \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Modelos Analíticos}
+
+\textbf{Latência no LoRaWAN.} O FLoRa não registra o atraso de cada pacote, por isso a latência é estimada pelo tempo no ar (\textit{Time-on-Air}, ToA) do quadro de 45~bytes, calculado pela fórmula da Semtech \cite{semtech2013}, somado a um atraso fixo de 15~ms entre o gateway e o servidor de rede:
+\begin{equation}
+T_{sym} = \frac{2^{SF}}{BW}, \qquad
+T_{ToA} = \left(n_{pre} + 4{,}25 + n_{payload}\right) T_{sym}
+\label{eq:toa}
+\end{equation}
+\begin{equation}
+n_{payload} = 8 + \max\left(\left\lceil \frac{8PL - 4SF + 44 - 20H}{4(SF - 2DE)} \right\rceil (CR + 4),\ 0\right)
+\label{eq:npayload}
+\end{equation}
+em que $BW = 125$~kHz, $n_{pre} = 8$ símbolos de preâmbulo, $PL = 45$~bytes, $CR = 1$ (taxa 4/5), $H = 0$ (cabeçalho explícito) e $DE = 1$ para SF11 e SF12 (otimização para baixa taxa) ou 0 nos demais casos. Esse modelo não inclui espera em fila nem retenção por \textit{duty cycle}; os valores reais tendem a ser iguais ou maiores.
+
+\textbf{Energia no 5G.} O Simu5G não modela o consumo de energia do equipamento do usuário nesta configuração. A potência média de cada sensor é estimada por um modelo de três estados, aplicado à atividade da camada MAC registrada na simulação:
+\begin{equation}
+\bar{P} = P_{TX}\,f_{TX} + P_{RX}\,f_{RX} + P_{idle}\,(1 - f_{TX} - f_{RX})
+\label{eq:energia5g}
+\end{equation}
+em que $f_{TX}$ e $f_{RX}$ são as frações do tempo em que o rádio transmite e recebe (1~ms por unidade de dados MAC), com $P_{TX} = 450$~mW, $P_{RX} = 160$~mW e $P_{idle} = 25$~mW, este último representando o estado conectado com recepção descontínua (C-DRX). Esses valores são de referência e não medidos; como o rádio passa a maior parte do tempo ocioso, o resultado é dominado por $P_{idle}$, e a análise da Seção~\ref{sec:analise} discute a sensibilidade a esse parâmetro.
+
+\subsubsection{Tratamento Estatístico}
+
+Cada cenário é executado cinco vezes com sementes aleatórias independentes. Os resultados são apresentados como a média das repetições acompanhada do intervalo de confiança de 95\%, calculado pela distribuição $t$ de Student. Os percentis de latência do 5G são calculados sobre o conjunto das amostras de todas as repetições.
+
+\subsection{Implementação}
+\label{sec:implementacao}
+
+Os arquivos do experimento estão organizados em uma pasta com quatro subpastas: \texttt{configs}, com as configurações do OMNeT++ e a tabela de posições dos sensores; \texttt{scripts}, com os scripts de geração, execução e análise; \texttt{resultados}, com as tabelas de métricas; e \texttt{figuras}, com os gráficos.
+
+\subsubsection{Geração das Configurações}
+
+As configurações das duas redes (\texttt{omnetpp.ini}) não são escritas à mão: elas são geradas pelo script \texttt{generate\_configs.py} (Apêndice~\ref{ap:generate}), que calcula as posições dos 100 sensores com semente fixa, atribui a cada sensor LoRaWAN um fator de espalhamento inicial de acordo com a distância ao gateway e grava os dois arquivos. Todos os parâmetros do experimento ficam reunidos no início do script, o que garante que as duas redes usem sempre a mesma topologia.
+
+Nos arquivos gerados, cada densidade e cada repetição são declaradas como variáveis de iteração do OMNeT++, de modo que uma única configuração corresponde a todas as execuções de um perfil de tráfego. O trecho a seguir, do arquivo do 5G, mostra essa declaração e a gravação seletiva do vetor de atraso fim-a-fim, necessário para o cálculo dos percentis:
+
+\begin{lstlisting}
+sim-time-limit = 32s
+warmup-period = 2s
+seed-set = ${repetition}
+repeat = 5
+*.server.app[0].endToEndDelay:vector.vector-recording = true
+**.vector-recording = false
+*.numUe = ${numUEs=10, 25, 50, 100}
+
+[Config IIoT_5G_100ms]
+*.ue[*].app[0].sendInterval = 0.1s
+\end{lstlisting}
+
+No arquivo do LoRaWAN, o trecho correspondente define o modelo de canal e o ADR:
+
+\begin{lstlisting}
+**.LoRaMedium.pathLoss.typename = "LoRaLogNormalShadowing"
+**.LoRaMedium.pathLoss.d0 = 40m
+**.LoRaMedium.pathLoss.gamma = 2.08
+**.LoRaMedium.pathLoss.sigma = 3.57
+**.networkServer.**.evaluateADRinServer = true
+**.networkServer.app[0].adrMethod = "avg"
+**.loRaNodes[*].**.evaluateADRinNode = true
+
+[Config IIoT_LoRa_300s]
+sim-time-limit = 7200s
+**.timeToNextPacket = exponential(300s)
+\end{lstlisting}
+
+\subsubsection{Execução}
+
+A execução completa é feita pelo script \texttt{run\_sim1.sh} (Apêndice~\ref{ap:run}), dentro do terminal do \textit{opp\_env}. Ele gera as configurações, copia-as para as pastas de simulação do Simu5G e do FLoRa, executa todas as rodadas em modo de linha de comando (Cmdenv), em paralelo quando a ferramenta \texttt{opp\_runall} está disponível, e por fim processa os resultados e gera os gráficos:
+
+\begin{lstlisting}
+cd ~/iiot-sim/simulacao_1/scripts
+JOBS=4 bash run_sim1.sh
+\end{lstlisting}
+
+\saida{Trecho da saída do \texttt{run\_sim1.sh}, mostrando o início das rodadas do Simu5G e do FLoRa e a mensagem final de conclusão.}
+
+Cada rodada individual corresponde a um comando \texttt{opp\_run} executado dentro do ambiente do modelo, indicando as bibliotecas do Simu5G e do INET, os caminhos dos arquivos NED, a configuração (\texttt{-c}) e o número da rodada (\texttt{-r}). Para o 5G, por exemplo:
+
+\begin{lstlisting}
+cd ~/iiot-sim/workspace-5g
+opp_env run simu5g-1.8.0 -c '
+  S=~/iiot-sim/workspace-5g/simu5g-1.8.0
+  I=~/iiot-sim/workspace-5g/inet-4.7.0
+  cd $S/simulations/nr/iiot_5g
+  opp_run -l $S/src/simu5g -l $I/src/INET \
+    -n $S/simulations:$S/src:$I/src \
+    -u Cmdenv -c IIoT_5G_100ms -r 0 omnetpp.ini'
+\end{lstlisting}
+
+Para acompanhar uma simulação visualmente, a mesma configuração pode ser aberta na interface gráfica Qtenv, substituindo \texttt{-u Cmdenv} por \texttt{-u Qtenv}; os atalhos \texttt{abrir\_qtenv\_5g.bat} e \texttt{abrir\_qtenv\_lorawan.bat} fazem isso a partir do Windows por meio do WSLg.
+
+\saida{Captura de tela do Qtenv com a rede LoRaWAN ou 5G em execução.}
+
+\subsection{Coleta de Resultados}
+\label{sec:coleta}
+
+O OMNeT++ grava os resultados de cada rodada em dois arquivos: o \texttt{.sca}, com valores escalares e histogramas resumidos ao fim da simulação (por exemplo, o número de pacotes recebidos ou a média do atraso), e o \texttt{.vec}, com séries temporais de valores registrados durante a execução. Neste experimento, somente o vetor de atraso fim-a-fim do servidor 5G é gravado, pois os percentis de latência não podem ser obtidos com exatidão a partir dos histogramas do arquivo escalar.
+
+O processamento é feito em três etapas, todas automatizadas pelo \texttt{run\_sim1.sh}:
+
+\begin{enumerate}
+    \item \texttt{parse\_results.py} (Apêndice~\ref{ap:parse}) lê todos os arquivos de resultado, calcula as métricas de cada rodada e gera tabelas em CSV por repetição e agregadas (média e intervalo de confiança de 95\%). Esse script também aplica os modelos analíticos das Equações~\ref{eq:toa} e~\ref{eq:energia5g}.
+    \item \texttt{plot\_figures.py} gera os gráficos a partir das tabelas agregadas.
+    \item \texttt{gerar\_tabelas\_latex.py} gera as tabelas e os valores numéricos citados neste relatório, de modo que o texto é atualizado automaticamente a cada nova execução.
+\end{enumerate}
+
+\saida{Trecho da saída do \texttt{parse\_results.py}, com a lista de tempos no ar por SF e os arquivos CSV gerados.}
+
+\subsection{Análise de Desempenho}
+\label{sec:analise}
+
+\textit{\notaResultados}
+% TODO: após a reexecução, revisar os parágrafos qualitativos desta seção (marcados com "revisar")
+
+\subsubsection{Tempo no Ar e Limite de Ocupação do Canal}
+
+Antes dos resultados das simulações, a Tabela~\ref{tab:toa} apresenta o tempo no ar de um quadro LoRaWAN de 45~bytes para cada fator de espalhamento, calculado pela Equação~\ref{eq:toa}, e o menor intervalo entre transmissões que respeita o limite de 1\% de ocupação do canal da EU868. Esses valores independem da simulação e explicam boa parte do comportamento do LoRaWAN.
+
+\begin{table}[ht]
+\centering
+\caption{Tempo no ar de um quadro de 45 bytes (BW de 125 kHz, CR 4/5) e intervalo mínimo para ocupação de 1\%}
+\label{tab:toa}
+\footnotesize
+\begin{tabular}{|l|r|r|r|r|r|r|}
+\hline
+ & \textbf{SF7} & \textbf{SF8} & \textbf{SF9} & \textbf{SF10} & \textbf{SF11} & \textbf{SF12} \\ \hline
+Tempo no ar (ms) & 92,4 & 164,4 & 308,2 & 575,5 & 1.151,0 & 2.138,1 \\ \hline
+Intervalo mínimo (s) & 9,2 & 16,4 & 30,8 & 57,5 & 115,1 & 213,8 \\ \hline
+\end{tabular}
+\end{table}
+
+Com o intervalo médio de 300~s, todos os fatores de espalhamento respeitam o limite. Com o intervalo médio de 60~s, os nós em SF11 e SF12 o ultrapassam (1,9\% e 3,6\%); isso só ocorre no cenário com 100 sensores, o único em que nós distantes precisam desses fatores de espalhamento, cuja ocupação máxima chegou a \loraDCMaxSessenta\%. Como o modelo de aplicação do FLoRa não impõe o limite, esse cenário deve ser lido como um teste de estresse fora do envelope regulatório. Pela mesma razão, um sensor em SF12 não poderia enviar mais de uma mensagem a cada 3,6~minutos, o que exclui o LoRaWAN de aplicações com periodicidade de segundos.
+
+\subsubsection{Resultados Consolidados}
+
+As Tabelas~\ref{tab:res5g} e~\ref{tab:reslora} reúnem as métricas de todos os cenários.
+
+\begin{table}[ht]
+\centering
+\caption{Resultados da rede 5G privada (latências em ms)}
+\label{tab:res5g}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{resultados/tab_resultados_5g}}
+\par\smallskip
+\raggedright\scriptsize * Potência e energia estimadas pelo modelo da Equação~\ref{eq:energia5g}.
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Resultados da rede LoRaWAN}
+\label{tab:reslora}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{resultados/tab_resultados_lora}}
+\par\smallskip
+\raggedright\scriptsize $\dagger$ Latência média estimada pelo tempo no ar (Equação~\ref{eq:toa}) mais 15~ms de \textit{backhaul}. Colis.: perdas por colisão no gateway; Sensib.: perdas por sinal abaixo da sensibilidade; DC máx.: ocupação do canal do maior SF em uso; Bat.: autonomia estimada com pilha AA de 31.104~J.
+\end{table}
+
+\subsubsection{Confiabilidade}
+
+A rede 5G entregou todos os pacotes em todos os cenários (PDR mínimo de \nrPdrMin\%). Como o gNodeB escalona os recursos de uplink, os sensores não disputam o canal de dados, e os poucos erros de primeira transmissão, que surgem nos cenários mais densos, são recuperados pelo HARQ.
+
+No LoRaWAN, a taxa de entrega ficou entre \loraEntregaTrezentosMin\% e \loraEntregaTrezentosMax\% com intervalo médio de 300~s, e entre \loraEntregaSessentaMin\% e \loraEntregaSessentaMax\% com intervalo de 60~s (Figura~\ref{fig:entrega}). A separação das perdas por causa mostra que elas mudam de natureza com a densidade. % revisar após a reexecução
+Com poucos sensores, a maior parte das perdas ocorre por sinal abaixo da sensibilidade do receptor (com 25 sensores e intervalo de 60~s, \loraSensibSessentaVinteCinco{} perdas por sensibilidade contra \loraColisoesSessentaVinteCinco{} colisões), efeito do sombreamento aleatório do canal. Com 100 sensores, as colisões dominam: \loraColisoesSessentaCem{} das \loraPerdasSessentaCem{} perdas, consequência do acesso ALOHA e do tempo no ar mais longo dos nós distantes, que usam fatores de espalhamento maiores.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig2_pdr_e_colisoes.png}
+\caption{Taxa de entrega em função da densidade (esquerda) e causas de perda no LoRaWAN (direita).}
+\label{fig:entrega}
+\end{figure}
+
+\subsubsection{Latência}
+
+No 5G, a latência média fim-a-fim ficou entre \nrLatMediaMin{} e \nrLatMediaMax~ms em todos os cenários, dos quais cerca de 4~ms correspondem ao acesso na camada MAC (pedido de escalonamento, concessão e transmissão). A média, porém, não descreve a cauda: com 100 sensores enviando a cada 100~ms, a latência máxima chegou a \nrLatMaxCem~ms e \nrPNoventaNoveTexto. Para aplicações de controle, que exigem um limite garantido e não apenas uma média baixa, é o valor da cauda que determina se o requisito é atendido (Figura~\ref{fig:latencia}).
+
+No LoRaWAN, a latência é dominada pelo tempo no ar (Tabela~\ref{tab:toa}): cerca de 107~ms para um nó em SF7 e 2,15~s para um nó em SF12, ou seja, de aproximadamente 12 a 250 vezes a latência média do 5G. Como a latência média cresce com a proporção de nós em fatores de espalhamento altos, ela aumenta com a densidade e com o raio da planta.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig3_latencia_fim_a_fim.png}
+\caption{Latência fim-a-fim das duas tecnologias, em escala logarítmica (esquerda), e detalhe da latência no 5G com envio a cada 100 ms (direita).}
+\label{fig:latencia}
+\end{figure}
+
+\subsubsection{Consumo de Energia}
+
+No LoRaWAN, a potência média por sensor ficou entre \loraPotTrezentosMin{} e \loraPotTrezentosMax~mW com intervalo de 300~s, o que corresponde a uma autonomia estimada de \loraBateriaMin{} a \loraBateriaMax{} anos com uma pilha AA, sem considerar a autodescarga. Com intervalo de 60~s, a potência sobe para \loraPotSessentaMin{} a \loraPotSessentaMax~mW, e a autonomia cai para menos de um ano (Figura~\ref{fig:energia}).
+
+No 5G, a potência estimada foi de \nrPotUmSeg~mW com envio a cada 1~s e \nrPotCemMs~mW a cada 100~ms, entre \razaoPotMin{} e \razaoPotMax{} vezes a potência do LoRaWAN, conforme os perfis comparados. Esse resultado depende fortemente do parâmetro $P_{idle}$ da Equação~\ref{eq:energia5g}: com $P_{idle} = 5$~mW, que representaria uma recepção descontínua mais agressiva, a potência cairia para cerca de 6~mW (1~s) e 18 a 20~mW (100~ms), ainda uma ordem de grandeza acima do LoRaWAN. A conclusão qualitativa, portanto, se mantém, mas os fatores numéricos devem ser lidos com cautela. % revisar valores da sensibilidade após a reexecução
+
+Em energia por pacote entregue, a relação se inverte quando o 5G envia com frequência: \nrEnergiaCemMs~mJ por pacote a cada 100~ms, contra \loraEnergiaMin{} a \loraEnergiaMax~mJ no LoRaWAN. No 5G, o custo fixo do estado conectado é dividido entre muitos pacotes; no LoRaWAN, cada transmissão é seguida pelas duas janelas de recepção da Classe A, que, no modelo de energia do FLoRa, consomem mais energia do que a própria transmissão em SF7. % revisar após a reexecução
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig4_consumo_energetico.png}
+\caption{Potência média por sensor, em escala logarítmica (esquerda), e energia por pacote entregue (direita). As barras hachuradas do 5G são estimativas do modelo analítico.}
+\label{fig:energia}
+\end{figure}
+
+\subsubsection{Adaptação e Uso de Recursos}
+
+O ADR ajustou os parâmetros de rádio dos sensores LoRaWAN de acordo com a qualidade do enlace: nos cenários com poucos sensores, todos próximos do gateway, o fator de espalhamento médio convergiu para valores próximos de SF7 e a potência de transmissão foi reduzida, o que diminui o tempo no ar, as colisões e o consumo. Com 100 sensores, o fator de espalhamento médio final ficou entre \loraSFFinalCemMin{} e \loraSFFinalCemMax, com pacotes distribuídos entre SF7 e SF12 (Figura~\ref{fig:recursos}).
+
+No 5G, mesmo com 100 sensores enviando a cada 100~ms, a ocupação média dos blocos de recursos de dados no uplink foi de apenas \nrRBMax\%. Isso indica ampla folga de capacidade de dados na faixa avaliada; outros limites, como os canais de controle e o número de dispositivos conectados por célula, não foram avaliados e podem restringir a escala antes da capacidade de dados.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig5_distribuicao_sf_e_radio_5g.png}
+\caption{Distribuição dos pacotes recebidos por fator de espalhamento no LoRaWAN com intervalo de 60 s (esquerda) e vazão e ocupação de RBs no 5G (direita).}
+\label{fig:recursos}
+\end{figure}
+
+\subsubsection{Comparação com os Requisitos}
+
+A Tabela~\ref{tab:decisao} confronta os resultados com os casos de uso da Tabela~\ref{tab:requisitos}. % revisar após a reexecução
+
+\begin{table}[ht]
+\centering
+\caption{Adequação de cada tecnologia aos casos de uso avaliados}
+\label{tab:decisao}
+\footnotesize
+\begin{tabular}{|p{3.2cm}|p{2.0cm}|p{8.2cm}|}
+\hline
+\textbf{Caso de uso} & \textbf{Indicação} & \textbf{Justificativa} \\ \hline
+Robôs móveis, AGVs e supervisão em tempo real & 5G privado & Entrega de 100\% e latência média de \nrLatMediaMin{} a \nrLatMediaMax~ms; a cauda da latência nos cenários densos precisa ser verificada frente ao limite de cada aplicação. \\ \hline
+Monitoramento de condição de alta taxa & 5G privado & No LoRaWAN, o limite de ocupação do canal impede periodicidades de segundos (Tabela~\ref{tab:toa}); no 5G, 100 sensores a 10~Hz ocuparam \nrRBMax\% dos recursos de dados. \\ \hline
+Telemetria de baixa taxa a bateria & LoRaWAN & Entrega de \loraEntregaTrezentosMin\% a \loraEntregaTrezentosMax\% com intervalo de 300~s, um único gateway para toda a planta e autonomia estimada de \loraBateriaMin{} a \loraBateriaMax{} anos. \\ \hline
+Planta completa & Híbrida & LoRaWAN para a camada massiva de sensores a bateria e 5G para tempo real, atuadores e mobilidade, podendo o 5G servir também de \textit{backhaul} para os gateways LoRaWAN. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Limitações}
+
+Os resultados devem ser interpretados considerando as seguintes limitações: (i) a energia do 5G e a latência do LoRaWAN são estimadas por modelos analíticos (Tabela~\ref{tab:origem}); (ii) os modelos de canal das duas tecnologias são diferentes e nenhum deles é específico de ambiente fabril com obstruções metálicas; (iii) as duas tecnologias são avaliadas com cargas oferecidas diferentes, de modo que as taxas de entrega mostram a tendência de cada uma com a densidade, mas não são diretamente comparáveis entre si; (iv) o cenário de célula única não avalia interferência entre células nem diversidade de gateways; e (v) o controle de movimento, com ciclos inferiores a 2~ms, não foi simulado.
+
+\subsection{Perguntas Frequentes}
+
+\begin{itemize}
+    \item \textbf{Posso alterar o número de sensores ou de repetições?}
+    Sim. Os parâmetros ficam no início do \texttt{generate\_configs.py}. Após alterá-los, execute novamente o \texttt{run\_sim1.sh}; se mudar a duração do 5G, atualize também as constantes correspondentes do \texttt{parse\_results.py}.
+
+    \item \textbf{Como executar apenas a análise, sem simular de novo?}
+    Execute \texttt{ETAPA=analise bash run\_sim1.sh}. Os arquivos de resultado existentes são reprocessados e as tabelas e gráficos são gerados novamente.
+
+    \item \textbf{A coluna de percentis do 5G aparece vazia ou como ``histograma''.}
+    O vetor de atraso não foi gravado. Verifique se a linha que habilita a gravação do vetor \texttt{endToEndDelay} vem antes de \texttt{**.vector-recording = false} no \texttt{omnetpp.ini}: no OMNeT++, a primeira regra que corresponde ao parâmetro é a que vale.
+
+    \item \textbf{O OMNeT++ não encontra \texttt{demo.xml}, \texttt{cloudDelays.xml} ou \texttt{energyConsumptionParameters.xml}.}
+    Esses arquivos acompanham os exemplos do Simu5G e do FLoRa. O \texttt{run\_sim1.sh} os copia para as pastas de simulação quando estão ausentes; se o erro persistir, confira os caminhos no início do script.
+
+    \item \textbf{Os resultados mudam a cada execução?}
+    Não para a mesma semente: o OMNeT++ é determinístico. Repetições diferentes usam sementes diferentes, e é dessa variação que se obtém o intervalo de confiança.
+
+    \item \textbf{A taxa de entrega do 5G passou de 100\%.}
+    Pacotes enviados pouco antes do fim do período de aquecimento podem ser recebidos depois dele, sendo contados como recebidos sem terem sido contados como enviados. O script mantém o valor e emite um aviso; a diferença é desprezível.
+
+    \item \textbf{As simulações do LoRaWAN demoram muito.}
+    Os cenários com 100 sensores e 7200~s simulados são os mais longos. Use a variável \texttt{JOBS} para executar várias rodadas em paralelo, respeitando o número de núcleos da máquina.
+\end{itemize}
+
+% ===========================================================================
+
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este trabalho comparou, por meio de simulação no OMNeT++ com os modelos Simu5G e FLoRa, uma rede 5G privada e uma rede LoRaWAN em uma planta industrial de 1~km\textsuperscript{2}, com os sensores nas mesmas posições e com densidades de 10 a 100 sensores. Além da comparação, o trabalho documentou a instalação do ambiente e o uso das simulações de forma reprodutível, com as configurações geradas por script e o processamento dos resultados automatizado. % revisar números após a reexecução
+
+Os resultados confirmam que as duas tecnologias são complementares. O 5G privado entregou todos os pacotes, com latência média em torno de \nrLatMediaMax~ms e grande folga de recursos de rádio, o que o torna adequado à supervisão em tempo real, à logística interna com AGVs e ao monitoramento de alta taxa; a cauda da latência, que cresce com a carga, deve ser verificada frente ao limite de cada aplicação crítica. O LoRaWAN, por sua vez, atendeu a telemetria periódica com alta taxa de entrega e potência média abaixo de 1~mW, viabilizando anos de operação com bateria, mas com latência de centenas de milissegundos a segundos e com taxa de envio limitada pelas regras de ocupação do canal. A arquitetura mais adequada para a planta é, portanto, híbrida.
+
+Como trabalhos futuros, destacam-se: avaliar o efeito do tamanho da mensagem e da agregação de dados nos sensores; considerar ambientes com forte obstrução metálica, usando modelos de canal específicos para fábricas nas duas tecnologias; avaliar o uso de mais de um gateway LoRaWAN; e incorporar um modelo de energia do equipamento 5G validado experimentalmente.
+
+% ===========================================================================
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+% ===========================================================================
+
+\appendix
+
+\section{Script de Geração das Configurações}
+\label{ap:generate}
+\lstinputlisting[language=Python]{apendices/generate_configs.py}
+
+\section{Script de Execução}
+\label{ap:run}
+\lstinputlisting[language=bash]{apendices/run_sim1.sh}
+
+\section{Script de Processamento dos Resultados}
+\label{ap:parse}
+\lstinputlisting[language=Python]{apendices/parse_results.py}
+
+
+\end{document}

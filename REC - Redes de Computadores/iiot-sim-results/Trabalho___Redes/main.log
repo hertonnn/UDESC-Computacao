@@ -1,0 +1,765 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.11)  25 NOV 2026 11:56
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-09-09>
+(c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen150
+) (./sbc-template.sty
+Package: sbc-template 2001/06/09
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count284
+\Gm@cntv=\count285
+\c@Gm@tempcnt=\count286
+\Gm@bindingoffset=\dimen151
+\Gm@wd@mp=\dimen152
+\Gm@odd@mp=\dimen153
+\Gm@even@mp=\dimen154
+\Gm@layoutwidth=\dimen155
+\Gm@layoutheight=\dimen156
+\Gm@layouthoffset=\dimen157
+\Gm@layoutvoffset=\dimen158
+\Gm@dimlist=\toks18
+) (./caption2.sty
+Package: caption2 2002/08/03 v2.1 Customising captions (AS)
+\captionmargin=\dimen159
+\captionwidth=\dimen160
+\captionindent=\dimen161
+Package caption2 Info: Running in caption2 v2.0 compatibility mode on input line 147.
+\captionlinewidth=\dimen162
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+\c@instn=\count287
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip51
+\aftertitleunit=\skip52
+\ttl@plus=\dimen163
+\ttl@minus=\dimen164
+\ttl@toksa=\toks19
+\titlewidth=\dimen165
+\titlewidthlast=\dimen166
+\titlewidthfirst=\dimen167
+)) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen168
+\Gin@req@width=\dimen169
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks20
+\inpenc@posthook=\toks21
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count288
+\lst@gtempboxa=\box54
+\lst@token=\toks22
+\lst@length=\count289
+\lst@currlwidth=\dimen170
+\lst@column=\count290
+\lst@pos=\count291
+\lst@lostspace=\dimen171
+\lst@width=\dimen172
+\lst@newlines=\count292
+\lst@lineno=\count293
+\lst@maxwidth=\dimen173
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count294
+\lst@skipnumbers=\count295
+\lst@framebox=\box55
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+ (./resultados/macros_resultados.tex)
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 33.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count296
+) (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 33.
+LaTeX Font Info:    ... okay on input line 33.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 426.79135pt, 85.35826pt)
+* v-part:(T,H,B)=(99.58464pt, 674.33032pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=426.79135pt
+* \textheight=674.33032pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-9.68535pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=44.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count297
+\scratchdimen=\dimen174
+\scratchbox=\box56
+\nofMPsegments=\count298
+\nofMParguments=\count299
+\everyMPshowfont=\toks23
+\MPscratchCnt=\count300
+\MPscratchDim=\dimen175
+\MPnumerator=\count301
+\makeMPintoPDFobject=\count302
+\everyMPtoPDFconversion=\toks24
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+\c@lstlisting=\count303
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 35.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 35.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 35.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 57.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+Underfull \hbox (badness 1360) in paragraph at lines 58--59
+[]\OT1/ptm/b/n/12 Estruturar e doc-u-men-tar o am-bi-ente de simula[][]ao: \OT1/ptm/m/n/12 con-fig-u-rar as pil-
+ []
+
+[1
+
+{c:/ProgramData/EguaTex/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2] [3]
+Underfull \hbox (badness 1194) in paragraph at lines 136--139
+[]\OT1/ptm/b/n/12 mMTC \OT1/ptm/m/n/12 (\OT1/ptm/m/it/12 mas-sive Machine-Type Com-mu-ni-ca-tions\OT1/ptm/m/n/12 ): conex[]ao de um grande
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 147--148
+[]\OT1/ptm/m/n/12 O LoRa (\OT1/ptm/m/it/12 Long Range\OT1/ptm/m/n/12 ) refere-se ex-clu-si-va-mente []a ca-mada f[]^^Psica
+ []
+
+
+Underfull \hbox (badness 1783) in paragraph at lines 147--148
+\OT1/ptm/m/n/12 [[]]. Trata-se de uma t[]ecnica de modula[][]ao de-sen-volvida e
+ []
+
+[4]
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 155.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/psnfss/ot1phv.fd
+File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
+)
+Underfull \hbox (badness 5359) in paragraph at lines 161--161
+[]\OT1/ptm/m/n/12 Tecnologia de ca-mada f[]^^Psica
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 161--161
+\OT1/ptm/m/n/12 (PHY) que em-prega es-pal-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 161--161
+\OT1/ptm/m/n/12 sinais de r[]adio com baixo
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 161--161
+\OT1/ptm/m/n/12 con-sumo e longo al-cance
+ []
+
+
+Underfull \hbox (badness 4193) in paragraph at lines 161--162
+\OT1/ptm/m/n/12 de en-lace (MAC) e ar-quite-
+ []
+
+
+Underfull \hbox (badness 5091) in paragraph at lines 161--162
+\OT1/ptm/m/n/12 tura que es-tru-tura o tr[]afego
+ []
+
+
+Underfull \hbox (badness 2103) in paragraph at lines 161--162
+\OT1/ptm/m/n/12 en-tre os n[]os e os servi-dores
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 163--163
+\OT1/ptm/m/n/12 cotes em grandes dist[]ancias
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 163--163
+\OT1/ptm/m/n/12 por meio da modula[][]ao
+ []
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 163--164
+\OT1/ptm/m/n/12 troca de men-sagens, o ajuste
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 165--165
+[]\OT1/ptm/m/n/12 Atua es-tri-ta-mente nas pro-
+ []
+
+
+Underfull \hbox (badness 2790) in paragraph at lines 165--165
+\OT1/ptm/m/n/12 priedades f[]^^Psicas da onda de
+ []
+
+
+Underfull \hbox (badness 5475) in paragraph at lines 165--165
+\OT1/ptm/m/n/12 r[]adio e na forma como os
+ []
+
+
+Underfull \hbox (badness 4647) in paragraph at lines 165--165
+\OT1/ptm/m/n/12 bits s[]ao propa-ga-dos pelo ar
+ []
+
+
+Overfull \hbox (4.55394pt too wide) in paragraph at lines 167--167
+[]\OT1/ptm/b/n/12 Componentes| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--167
+[]\OT1/ptm/m/n/12 Transceptores e cir-cuitos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--167
+\OT1/ptm/m/n/12 in-te-gra-dos (\OT1/ptm/m/it/12 chipsets\OT1/ptm/m/n/12 ) re-
+ []
+
+
+Underfull \hbox (badness 7576) in paragraph at lines 167--167
+\OT1/ptm/m/n/12 os sinais de ra-diofrequ[]encia
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--167
+\OT1/ptm/m/n/12 com efici[]encia en-erg[]etica
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--168
+[]\OT1/ptm/m/n/12 Dispositivos fi-nais (\OT1/ptm/m/it/12 end-
+ []
+
+
+Underfull \hbox (badness 2080) in paragraph at lines 167--168
+\OT1/ptm/m/n/12 dor de aplica[][]ao (\OT1/ptm/m/it/12 Ap-pli-ca-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
+[]\OT1/ptm/m/n/12 Inexistente na ca-mada
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
+\OT1/ptm/m/n/12 f[]^^Psica, restringindo-se []a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 169--169
+\OT1/ptm/m/n/12 trans-miss[]ao bruta do sinal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 169--170
+\OT1/ptm/m/n/12 autentica[][]ao m[]utua e crip-
+ []
+
+
+Underfull \hbox (badness 6204) in paragraph at lines 169--170
+\OT1/ptm/m/n/12 tografia ponta a ponta para
+ []
+
+<arquitetura_lorawan.png, id=19, 1027.84pt x 473.77pt>
+File: arquitetura_lorawan.png Graphic file (type png)
+<use arquitetura_lorawan.png>
+Package pdftex.def Info: arquitetura_lorawan.png  used on input line 180.
+(pdftex.def)             Requested size: 362.77525pt x 167.21721pt.
+[5]
+Underfull \vbox (badness 4805) has occurred while \output is active []
+
+ [6 <./arquitetura_lorawan.png (PNG copy)>]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 235.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 235.
+
+Underfull \hbox (badness 2376) in paragraph at lines 237--237
+[]\OT1/ptm/b/n/10 Periodicidade /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
+[]\OT1/ptm/b/n/10 Representa[][]ao na
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 238--238
+\OT1/ptm/m/n/10 ferramenta, in-ter-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 238--238
+[]\OT1/ptm/m/n/10 0,5 a 2 ms,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 238--238
+\OT1/ptm/m/n/10 disponi-bil-i-dade
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 238--238
+\OT1/ptm/m/n/10 al-cance do cen[]ario de
+ []
+
+
+Underfull \hbox (badness 3965) in paragraph at lines 239--239
+[]\OT1/ptm/m/n/10 Rob[]os m[]oveis e
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
+[]\OT1/ptm/m/n/10 Navega[][]ao,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
+\OT1/ptm/m/n/10 coordena[][]ao de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
+\OT1/ptm/m/n/10 frota, log[]^^Pstica
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
+[]\OT1/ptm/m/n/10 Bateria re-car-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
+[]\OT1/ptm/m/n/10 Refer[]encia para a
+ []
+
+
+Underfull \hbox (badness 2689) in paragraph at lines 240--240
+\OT1/ptm/m/n/10 condi[][]ao de alta
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--240
+[]\OT1/ptm/m/n/10 Vibra[][]ao,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--240
+\OT1/ptm/m/n/10 ac[]ustica, qual-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--240
+[]\OT1/ptm/m/n/10 Rede el[]etrica
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 241--241
+[]\OT1/ptm/m/n/10 Telemetria de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 241--241
+[]\OT1/ptm/m/n/10 Temperatura,
+ []
+
+
+Underfull \hbox (badness 2012) in paragraph at lines 241--241
+[]\OT1/ptm/m/n/10 LoRaWAN com in-ter-
+ []
+
+
+Overfull \hbox (8.78488pt too wide) in paragraph at lines 235--243
+ [][] 
+ []
+
+[7] [8]
+Underfull \hbox (badness 5316) in paragraph at lines 260--261
+[]\OT1/ptm/m/n/12 Por fim, Mekki et al. [[]] e Sinha, Wei e Hwang
+ []
+
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 303.
+(c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+) [9]
+Underfull \hbox (badness 2253) in paragraph at lines 336--336
+[]\OT1/ptm/b/n/12 [PENDENTE -- co-lar sa[]^^Pda real] \OT1/ptm/m/n/12 Tre-cho da sa[]^^Pda do \OT1/pcr/m/n/12 opp[]env list\OT1/ptm/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 363--363
+[]\OT1/ptm/b/n/12 [PENDENTE -- co-lar sa[]^^Pda real] \OT1/ptm/m/n/12 Sa[]^^Pda do \OT1/pcr/m/n/12 opp[]env install
+ []
+
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
+[]\OT1/ptm/b/n/12 [PENDENTE -- co-lar sa[]^^Pda real] \OT1/ptm/m/n/12 Sa[]^^Pda do \OT1/pcr/m/n/12 opp[]env install
+ []
+
+
+Underfull \hbox (badness 6859) in paragraph at lines 389--389
+\OT1/pcr/m/n/12 flora-1.3.2 \OT1/ptm/m/n/12 e do \OT1/pcr/m/n/12 ls \OT1/ptm/m/n/12 (pas-tas \OT1/pcr/m/n/12 omnetpp-6.5.0\OT1/ptm/m/n/12 , \OT1/pcr/m/n/12 inet-4.6.0 \OT1/ptm/m/n/12 e
+ []
+
+
+Underfull \hbox (badness 5548) in paragraph at lines 391--396
+[]\OT1/ptm/m/n/12 Para a Simula[][]ao 2, o FLoRa re-ce-beu uma modifica[][]ao no ar-quivo
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 404--404
+[]\OT1/ptm/b/n/12 [PENDENTE -- co-lar sa[]^^Pda real] \OT1/ptm/m/n/12 Sa[]^^Pda do script (\OT1/pcr/m/n/12 Patched
+ []
+
+[11]
+Underfull \hbox (badness 1783) in paragraph at lines 439--442
+\OT1/ptm/m/it/12 opp[]env \OT1/ptm/m/n/12 s[]o fi-cam dispon[]^^Pveis den-tro dos co-man-dos \OT1/pcr/m/n/12 opp[]env shell \OT1/ptm/m/n/12 ou
+ []
+
+<figuras/fig1_topologia_planta_iiot.png, id=48, 758.835pt x 520.344pt>
+File: figuras/fig1_topologia_planta_iiot.png Graphic file (type png)
+<use figuras/fig1_topologia_planta_iiot.png>
+Package pdftex.def Info: figuras/fig1_topologia_planta_iiot.png  used on input line 470.
+(pdftex.def)             Requested size: 362.77525pt x 248.76186pt.
+
+Underfull \hbox (badness 2941) in paragraph at lines 485--485
+[]\OT1/pcr/m/n/10 SingleCell[]Standalone \OT1/ptm/m/n/10 (NR
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 486--486
+[]\OT1/ptm/m/n/10 10, 25, 50 e 100 \OT1/pcr/m/n/10 LoRaNode
+ []
+
+
+Underfull \hbox (badness 2073) in paragraph at lines 489--489
+\OT1/ptm/m/n/10 SF7 a SF12; pot[]encia ini-cial de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 490--490
+[]\OT1/ptm/m/n/10 Log-normal com som-brea-mento:
+ []
+
+[12] [13 <./figuras/fig1_topologia_planta_iiot.png>]
+Underfull \hbox (badness 1629) in paragraph at lines 524--524
+[]\OT1/ptm/m/n/10 Anal[]^^Ptica: mod-elo de es-ta-dos do
+ []
+
+
+Underfull \hbox (badness 2762) in paragraph at lines 524--524
+[]\OT1/ptm/m/n/10 Simulada (mod-elo de en-er-gia do
+ []
+
+[14]
+LaTeX Font Info:    Trying to load font information for TS1+pcr on input line 569.
+ (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/psnfss/ts1pcr.fd
+File: ts1pcr.fd 2001/06/04 font definitions for TS1/pcr.
+) [15] [16] [17] (./resultados/tab_resultados_5g.tex) (./resultados/tab_resultados_lora.tex) [18]
+<figuras/fig2_pdr_e_colisoes.png, id=81, 903.375pt x 361.35pt>
+File: figuras/fig2_pdr_e_colisoes.png Graphic file (type png)
+<use figuras/fig2_pdr_e_colisoes.png>
+Package pdftex.def Info: figuras/fig2_pdr_e_colisoes.png  used on input line 698.
+(pdftex.def)             Requested size: 426.79135pt x 170.71672pt.
+<figuras/fig3_latencia_fim_a_fim.png, id=82, 903.375pt x 361.35pt>
+File: figuras/fig3_latencia_fim_a_fim.png Graphic file (type png)
+<use figuras/fig3_latencia_fim_a_fim.png>
+Package pdftex.def Info: figuras/fig3_latencia_fim_a_fim.png  used on input line 711.
+(pdftex.def)             Requested size: 426.79135pt x 170.71672pt.
+ [19 <./figuras/fig2_pdr_e_colisoes.png>]
+<figuras/fig4_consumo_energetico.png, id=88, 903.375pt x 361.35pt>
+File: figuras/fig4_consumo_energetico.png Graphic file (type png)
+<use figuras/fig4_consumo_energetico.png>
+Package pdftex.def Info: figuras/fig4_consumo_energetico.png  used on input line 726.
+(pdftex.def)             Requested size: 426.79135pt x 170.71672pt.
+
+Underfull \vbox (badness 2608) has occurred while \output is active []
+
+ [20 <./figuras/fig3_latencia_fim_a_fim.png> <./figuras/fig4_consumo_energetico.png>]
+<figuras/fig5_distribuicao_sf_e_radio_5g.png, id=94, 903.375pt x 361.35pt>
+File: figuras/fig5_distribuicao_sf_e_radio_5g.png Graphic file (type png)
+<use figuras/fig5_distribuicao_sf_e_radio_5g.png>
+Package pdftex.def Info: figuras/fig5_distribuicao_sf_e_radio_5g.png  used on input line 739.
+(pdftex.def)             Requested size: 426.79135pt x 170.71672pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 757--757
+[]\OT1/ptm/m/n/10 Monitoramento de
+ []
+
+
+Underfull \hbox (badness 6927) in paragraph at lines 758--758
+[]\OT1/ptm/m/n/10 Telemetria de baixa
+ []
+
+[21 <./figuras/fig5_distribuicao_sf_e_radio_5g.png>]
+Underfull \hbox (badness 3849) in paragraph at lines 773--775
+[]\OT1/ptm/b/n/12 Como ex-e-cu-tar ape-nas a an[]alise, sem sim-u-lar de novo? \OT1/ptm/m/n/12 Ex-e-cute
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 779--781
+[]\OT1/ptm/b/n/12 O OM-NeT++ n[]ao en-con-tra \OT1/pcr/b/n/12 demo.xml\OT1/ptm/b/n/12 , \OT1/pcr/b/n/12 cloudDelays.xml \OT1/ptm/b/n/12 ou
+ []
+
+
+Underfull \hbox (badness 1728) in paragraph at lines 779--781
+\OT1/pcr/b/n/12 energyConsumptionParameters.xml\OT1/ptm/b/n/12 . \OT1/ptm/m/n/12 Esses ar-quivos acom-pan-ham
+ []
+
+[22] (./main.bbl [23] [24]) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (./apendices/generate_configs.py
+LaTeX Font Info:    Font shape `OT1/pcr/m/it' in size <10.95> not available
+(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 31.
+
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 31--32
+[][] 
+ []
+
+[25]
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 33--34
+[][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [26]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [27]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [28]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [29]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [30]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [31]) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (c:/ProgramData/EguaTex/TinyTeX/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (./apendices/run_sim1.sh
+Overfull \hbox (79.38806pt too wide) in paragraph at lines 11--12
+[][] 
+ []
+
+
+Overfull \hbox (79.38806pt too wide) in paragraph at lines 13--14
+[][] 
+ []
+
+[32]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [33]) (./apendices/parse_results.py [34]
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 36--37
+[][] 
+ []
+
+
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 38--39
+[][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [35]
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 69--70
+[][] 
+ []
+
+
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 71--72
+[][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [36]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [37]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [38]
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 178--179
+[][] 
+ []
+
+
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 180--181
+[][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [39]
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 250--251
+[][] 
+ []
+
+
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 252--253
+[][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [40]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [41]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [42]
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 343--344
+[][] 
+ []
+
+
+Overfull \hbox (85.95805pt too wide) in paragraph at lines 345--346
+[][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [43]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [44]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [45]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [46]) [47] (./main.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-09-09>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 5137 strings out of 468859
+ 76693 string characters out of 5446370
+ 1345075 words of memory out of 5000000
+ 34285 multiletter control sequences out of 15000+600000
+ 657330 words of font info for 92 fonts, out of 8000000 for 9000
+ 38 hyphenation exceptions out of 8191
+ 72i,13n,79p,824b,1899s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/ProgramData/EguaTex/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (47 pages, 1898468 bytes).
+PDF statistics:
+ 265 PDF objects out of 1000 (max. 8388607)
+ 165 compressed objects within 2 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+

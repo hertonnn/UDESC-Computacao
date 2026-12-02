@@ -1,0 +1,443 @@
+GUIA DE APRESENTAÇÃO — LOCADORA BAN2
+===================================
+
+Objetivo da apresentação
+------------------------
+Mostrar que a interface Laravel não é apenas visual: ela grava e consulta as
+12 tabelas do PostgreSQL original. As regras mais importantes do trabalho
+continuam nas funções e nos gatilhos PL/pgSQL.
+
+Duração sugerida: 15 a 20 minutos. Se o tempo for curto, priorize os passos
+1, 3, 4, 5, 6, 7 e 8.
+
+IMPORTANTE: os números usados nas consultas são marcadores. Substitua 9995
+pelo ID do cliente, 9991 pelo ID da frota, 9992 pelo ID do veículo, 9993
+pelo ID da locação e 9994 pelo ID de uma segunda frota, se criada. Anote
+esses IDs durante a apresentação.
+Não execute INSERT ou UPDATE diretamente no pgAdmin durante a demonstração:
+faça as alterações pelo sistema e use o pgAdmin para provar o resultado.
+
+
+PREPARAÇÃO — FAÇA ANTES DE O PROFESSOR CHEGAR
+-------------------------------------------
+
+1. Abra um PowerShell em sistema_laravel e inicie:
+
+   php artisan serve --host=127.0.0.1 --port=8000
+
+2. Deixe abertos, lado a lado:
+   - navegador: http://127.0.0.1:8000
+   - pgAdmin: banco locadora > Query Tool
+   - este guia.
+
+3. Confirme que o dashboard abre e mostra os dados já povoados. Atualmente há
+   dados fictícios de clientes, agências, veículos, locações, adicionais,
+   multas e manutenções. Os totais podem mudar após novos cadastros.
+
+4. Separe dados novos para não colidir com a carga existente:
+   - cliente: "Cliente Apresentação BAN2";
+   - e-mail: apresentacao.ban2@example.com;
+   - CPF fictício e único: 999.888.777-01;
+   - CNH fictícia e única: APRESBAN201;
+   - placa nova: APB2A01.
+   Se já existirem, altere o final. O esquema exige unicidade para CPF, CNH
+   e placa, mas não verifica dígitos de CPF/CNH; não afirme que verifica.
+
+5. Para o exemplo de locação deste guia, use um veículo NOVO, com km atual
+   10.000. Isso evita conflito com as reservas pré-carregadas.
+
+6. Exemplo de datas (registro retrospectivo para demonstrar os gatilhos):
+   retirada: 20/10/2026 às 10:00;
+   devolução prevista: 22/10/2026 às 10:00;
+   devolução efetiva: 22/10/2026 às 11:00.
+   Se quiser usar outro período, adapte os cálculos de diárias.
+
+
+1. ABERTURA — EXPLIQUE A ARQUITETURA (1 MINUTO)
+------------------------------------------------
+
+Fale:
+"O trabalho começou pelo modelo e pelo esquema PostgreSQL. A aplicação
+Laravel foi construída em volta desse banco, sem substituí-lo. O navegador
+mostra as telas Blade; as rotas chamam o controlador e o serviço; o
+repositório executa SQL parametrizado; o PostgreSQL valida e recalcula os
+dados com funções e gatilhos. Depois de gravar, a aplicação consulta o banco
+novamente e mostra o resultado efetivo."
+
+Mostre, se perguntarem pelo código:
+   sistema_laravel/routes/web.php                 rotas GET/POST/PUT/DELETE
+   sistema_laravel/app/Http/Controllers/AdminController.php
+   sistema_laravel/app/Domain/Servico.php         validação e coordenação
+   sistema_laravel/app/Domain/Repositorio.php     consultas e gravações
+   sistema_laravel/resources/views/               telas Blade
+   parte2_Locadora_Veiculo_Victor_Herton/Trabalho/locadora.sql
+   funcoes_gatilhos_locadora_Herton_Victor(1).sql
+
+Sobre "GETs e SETs": GET é a leitura feita pelas rotas e consultas SELECT;
+POST/PUT/DELETE são gravações feitas com INSERT/UPDATE/DELETE. No PostgreSQL,
+as rotinas do projeto são as funções fn_... e os gatilhos trg_..., não
+funções genéricas chamadas "get" ou "set". Não atribua a elas nomes que não
+existem no SQL.
+
+No pgAdmin, prove que os seis gatilhos estão instalados:
+
+   SELECT tgname AS gatilho,
+          tgrelid::regclass AS tabela,
+          pg_get_triggerdef(oid) AS definicao
+   FROM pg_trigger
+   WHERE NOT tgisinternal
+     AND tgname IN (
+       'trg_validar_disponibilidade_veiculo',
+       'trg_atualizar_quilometragem_veiculo',
+       'trg_atualizar_quantidade_frota',
+       'trg_recalcular_valor_locacao',
+       'trg_recalcular_valor_adicionais',
+       'trg_recalcular_valor_multas'
+     )
+   ORDER BY tgname;
+
+Resultado esperado: seis linhas, com as tabelas Locacao, Veiculo,
+LocacaoAdicional e Multas (nomes exibidos em minúsculas pelo PostgreSQL).
+
+
+2. DASHBOARD — MOSTRE QUE OS NÚMEROS VÊM DO BANCO (1 MINUTO)
+------------------------------------------------------------
+
+Na aplicação: abra Dashboard. Aponte os cards de veículos, clientes,
+agências e locações, a lista de locações recentes e a distribuição do status
+dos veículos.
+
+Fale:
+"Esses valores não estão fixos no HTML. O repositório executa COUNT, JOIN
+e SUM sobre as tabelas reais, e o Blade apenas apresenta os resultados."
+
+No pgAdmin, compare as contagens:
+
+   SELECT
+     (SELECT COUNT(*) FROM Veiculo) AS veiculos,
+     (SELECT COUNT(*) FROM Cliente) AS clientes,
+     (SELECT COUNT(*) FROM Agencia) AS agencias,
+     (SELECT COUNT(*) FROM Locacao) AS locacoes;
+
+Atualize o dashboard após os próximos cadastros para mostrar que os números
+mudaram sem editar código.
+
+
+3. CLIENTE — DEMONSTRE DUAS TABELAS E TRANSAÇÃO (2 MINUTOS)
+----------------------------------------------------------
+
+Na aplicação: Clientes > Novo cliente > Pessoa física. Cadastre os dados
+preparados. Para endereço, RG, telefone e nascimento, use dados fictícios
+válidos e preencha todos os campos obrigatórios. Salve e anote id_cliente da
+URL ou da tela de detalhes.
+
+Fale:
+"A pessoa física não é uma única linha. Primeiro é criada a linha de
+Cliente, que guarda os dados comuns. Depois é criada a linha de Fisica com
+o mesmo id_cliente como chave primária e estrangeira. As duas gravações
+ocorrem em uma transação: se a segunda falhar, a primeira também é
+revertida. Pessoa jurídica segue o mesmo princípio com Juridica."
+
+No pgAdmin, substitua 9995 pelo ID do cliente:
+
+   SELECT c.id_cliente, c.nome, c.email,
+          f.cpf, f.rg, f.cnh, f.data_nascimento
+   FROM Cliente c
+   JOIN Fisica f ON f.id_cliente = c.id_cliente
+   WHERE c.id_cliente = 9995;
+
+Resultado esperado: uma linha com os dados distribuídos nas duas tabelas.
+Se quiser demonstrar rollback, tente cadastrar outra pessoa com o mesmo CPF
+e outro nome. A restrição UNIQUE de Fisica.cpf rejeita a segunda gravação,
+e o novo Cliente não fica parcialmente cadastrado.
+
+Pergunta provável: "Por que não há duplicação de nome em Fisica?"
+Resposta: nome e contato pertencem à entidade Cliente; Fisica só contém
+atributos específicos. O relacionamento é 1:1 pelo id_cliente.
+
+
+4. VEÍCULO E FROTA — MOSTRE A CONTAGEM POR GATILHO (2 MINUTOS)
+-------------------------------------------------------------
+
+Na aplicação: escolha uma agência existente, por exemplo Joinville, e uma
+frota dessa mesma agência. Anote o id_frota. Antes de cadastrar o veículo,
+execute no pgAdmin:
+
+   SELECT f.id_frota, a.nome_agencia, f.quantidade_veiculos,
+          (SELECT COUNT(*) FROM Veiculo v WHERE v.id_frota = f.id_frota)
+            AS contagem_real
+   FROM Frota f
+   JOIN Agencia a ON a.id_agencia = f.id_agencia
+   WHERE f.id_frota = 9991;
+
+Na aplicação: Veículos > Novo registro. Use placa APB2A01, marca, nome
+do modelo (por exemplo, Porsche / 911 GT3 R), cor,
+ano de fabricação, capacidade, combustível e categoria. Defina km atual
+como 10000, status "Disponível", a agência e a frota escolhidas. Salve e
+anote id_veiculo.
+
+Execute a consulta anterior novamente e mostre que quantidade_veiculos e
+contagem_real aumentaram de 1. Em seguida:
+
+   SELECT id_veiculo, placa, marca, nome, quilometragem_atual,
+          id_status, id_agencia, id_frota
+   FROM Veiculo
+   WHERE id_veiculo = 9992;
+
+Fale:
+"O cadastro faz INSERT em Veiculo. O gatilho
+trg_atualizar_quantidade_frota roda AFTER INSERT e chama
+fn_atualizar_quantidade_frota, que incrementa Frota.quantidade_veiculos.
+O PHP não soma esse campo. Na transferência entre frotas, o mesmo gatilho
+decrementa a frota antiga e incrementa a nova."
+
+Limite importante: a coerência entre agência do veículo e agência da frota
+é checada pelo serviço PHP. O esquema original não possui uma chave
+composta que imponha essa igualdade sozinho.
+
+
+5. NOVA LOCAÇÃO — MOSTRE VALIDAÇÃO E VALOR INICIAL (3 MINUTOS)
+-------------------------------------------------------------
+
+Na aplicação: Locações > Nova locação. Selecione o cliente e o veículo
+acabados de cadastrar, e a agência correspondente. Preencha:
+
+   Retirada:                 20/10/2026 às 10:00
+   Devolução prevista:       22/10/2026 às 10:00
+   Valor da diária:          R$ 200,00
+   Km de retirada:          10000
+   Franquia:                500 km
+   Local de retirada:       nome da agência
+   Local de devolução:      nome da agência
+
+Salve e anote id_locacao. No pgAdmin, substitua 9993:
+
+   SELECT id_locacao, id_cliente, id_veiculo, id_agencia,
+          data_retirada, hora_retirada,
+          data_prevista_devolucao, hora_prevista_devolucao,
+          valor_diaria, valor_adicionais, valor_total,
+          quilometragem_retirada, franquia_quilometragem
+   FROM Locacao
+   WHERE id_locacao = 9993;
+
+Resultado esperado: valor_diaria = 200, valor_adicionais = 0,
+valor_total = 400. O período reservado dura exatamente 48 horas, ou seja,
+duas diárias.
+
+Fale:
+"O serviço PHP valida campos, datas, cliente, veículo e quilometragem.
+O repositório envia INSERT parametrizado a Locacao. Antes de aceitar a linha,
+trg_validar_disponibilidade_veiculo chama
+fn_validar_disponibilidade_veiculo. Ela verifica se o fim é posterior ao
+início e se já existe período sobreposto para o mesmo veículo. O registro
+do veículo recebe bloqueio FOR UPDATE, importante para concorrência. Após
+o INSERT, trg_recalcular_valor_locacao chama a rotina de cálculo e grava
+o total. A aplicação consulta a linha novamente para exibir R$ 400,00."
+
+O gatilho calcula as diárias com CEIL(horas / 24), no mínimo uma diária.
+O campo franquia_quilometragem é armazenado, mas a função atual NÃO cobra
+automaticamente quilometragem excedente.
+
+
+6. CONFLITO DE PERÍODO — PROVE QUE O BANCO BARRA (2 MINUTOS)
+---------------------------------------------------------
+
+Na aplicação: tente criar outra locação para o MESMO veículo, com retirada
+em 21/10/2026 às 10:00 e devolução prevista em 23/10/2026 às 10:00.
+Preencha os demais campos válidos. Essa faixa cruza a primeira reserva.
+
+Resultado esperado: a aplicação mostra "Veículo indisponível no período
+solicitado.". Nenhuma segunda linha é gravada. Confira:
+
+   SELECT id_locacao, data_retirada, hora_retirada,
+          data_prevista_devolucao, hora_prevista_devolucao
+   FROM Locacao
+   WHERE id_veiculo = 9992
+   ORDER BY id_locacao;
+
+Fale:
+"A decisão final é do PostgreSQL. A função usa tsrange com intervalo
+[início, fim), compara sobreposição com o operador && e levanta exceção
+SQLSTATE 23514. O PHP captura o erro e mostra uma mensagem amigável.
+Mesmo se duas requisições chegarem ao mesmo tempo, o bloqueio da linha do
+veículo serializa a checagem para esse veículo."
+
+Se perguntarem por períodos encostados: uma nova reserva começando
+exatamente em 22/10/2026 às 10:00 não conflita com a primeira, porque o fim
+do intervalo [início, fim) não está incluído.
+
+
+7. ADICIONAL — MOSTRE A CHAVE COMPOSTA E O RECÁLCULO (2 MINUTOS)
+-------------------------------------------------------------
+
+Na tela de detalhes da primeira locação, adicione "GPS portátil" com valor
+NEGOCIADO de R$ 20,00 por diária. Não confunda com o preço padrão do
+cadastro Adicional: valor_negociado pode ser diferente.
+
+No pgAdmin:
+
+   SELECT la.id_locacao, la.id_adicional,
+          a.descricao_adicional, a.valor_diaria AS preco_cadastrado,
+          la.valor_negociado AS preco_negociado_por_diaria
+   FROM LocacaoAdicional la
+   JOIN Adicional a ON a.id_adicional = la.id_adicional
+   WHERE la.id_locacao = 9993;
+
+   SELECT valor_adicionais, valor_total
+   FROM Locacao WHERE id_locacao = 9993;
+
+Resultado esperado: valor_adicionais = 40 e valor_total = 440.
+São duas diárias × R$ 20,00 negociados = R$ 40,00.
+
+Fale:
+"A tabela LocacaoAdicional faz a relação muitos-para-muitos. Sua chave
+primária é composta por (id_locacao, id_adicional), então o mesmo
+adicional não pode ser vinculado duas vezes à mesma locação. O INSERT
+aciona trg_recalcular_valor_adicionais; a função comum
+fn_calcular_valor_locacao soma os adicionais diários e atualiza
+Locacao.valor_adicionais e Locacao.valor_total. O backend não faz essa
+conta."
+
+
+8. MULTA — MOSTRE INSERT, DELETE E NOVO TOTAL (2 MINUTOS)
+------------------------------------------------------
+
+Na mesma locação, registre uma multa fictícia de R$ 50,00 com data
+22/10/2026 e descrição "Limpeza especial".
+
+   SELECT id_multa, descricao_multa, data_multa, valor_multa
+   FROM Multas WHERE id_locacao = 9993;
+
+   SELECT valor_total FROM Locacao WHERE id_locacao = 9993;
+
+Resultado esperado: valor_total = 490 (400 de diárias + 40 de adicional
++ 50 de multa).
+
+Depois remova a multa pela interface e repita as consultas. O total deve
+voltar a 440 e a linha da multa deve desaparecer.
+
+Fale:
+"trg_recalcular_valor_multas roda AFTER INSERT, UPDATE ou DELETE em
+Multas. No DELETE, a função usa OLD.id_locacao para recalcular a locação
+correta. Isso evita deixar um total desatualizado."
+
+
+9. DEVOLUÇÃO — MOSTRE DOIS GATILHOS NA MESMA OPERAÇÃO (2 MINUTOS)
+---------------------------------------------------------------
+
+Na locação de demonstração, informe:
+
+   Data de devolução:       22/10/2026
+   Hora de devolução:       11:00
+   Km de devolução:         10180
+
+No pgAdmin, confira a locação e o veículo:
+
+   SELECT l.id_locacao, l.data_devolucao, l.hora_devolucao,
+          l.quilometragem_retirada, l.quilometragem_devolucao,
+          l.valor_diaria, l.valor_adicionais, l.valor_total,
+          v.placa, v.quilometragem_atual
+   FROM Locacao l
+   JOIN Veiculo v ON v.id_veiculo = l.id_veiculo
+   WHERE l.id_locacao = 9993;
+
+Resultado esperado: quilometragem_devolucao = 10180,
+Veiculo.quilometragem_atual = 10180, valor_adicionais = 60,
+valor_total = 660.
+
+Conta para explicar: a devolução ocorreu 49 horas após a retirada. A função
+arredonda cada período de 24 horas iniciado para cima: CEIL(49/24) = 3
+diárias. Então 3 × R$ 200,00 + 3 × R$ 20,00 = R$ 660,00.
+
+Fale:
+"O Laravel atualiza apenas data_devolucao, hora_devolucao e
+quilometragem_devolucao. trg_atualizar_quilometragem_veiculo valida os três
+campos, impede devolução antes da retirada e km menor que o de saída, e
+atualiza o veículo com GREATEST(km_atual, km_devolvido), para nunca reduzir
+o hodômetro. trg_recalcular_valor_locacao executa novamente porque a data
+e a hora reais foram atualizadas. Uma devolução tardia aumenta as diárias;
+uma antecipada não reduz as diárias inicialmente reservadas."
+
+Pergunta provável: "O status do veículo muda para Disponível sozinho?"
+Resposta honesta: não. Os gatilhos originais não atualizam Status. Essa
+mudança deve ser feita no cadastro do veículo; não foi fingida na interface.
+
+
+10. OPCIONAL — TRANSFERIR O VEÍCULO ENTRE FROTAS (1 MINUTO)
+---------------------------------------------------------
+
+Se houver tempo, crie uma segunda frota na MESMA agência do veículo. Anote
+o novo id_frota. No cadastro do veículo, edite apenas id_frota e mantenha
+quilometragem_atual igual ou maior que 10180. Salve.
+
+No pgAdmin, compare as duas frotas:
+
+   SELECT f.id_frota, f.id_agencia, f.quantidade_veiculos,
+          (SELECT COUNT(*) FROM Veiculo v WHERE v.id_frota = f.id_frota)
+            AS contagem_real
+   FROM Frota f
+   WHERE f.id_frota IN (9991, 9994)
+   ORDER BY f.id_frota;
+
+Substitua 9994 pelo ID da frota nova. A antiga perde um veículo e a nova
+ganha um. O gatilho trg_atualizar_quantidade_frota reage ao UPDATE OF
+id_frota. A aplicação não altera quantidade_veiculos diretamente.
+
+
+11. TESTES E FECHAMENTO (1 MINUTO)
+--------------------------------
+
+Se o professor pedir evidência automatizada, execute na pasta
+sistema_laravel:
+
+   php vendor/bin/phpunit -c phpunit.pgsql.xml --filter LocadoraTest
+
+Os testes HTTP do Laravel validam cadastro, locação, conflito de período,
+adicional, multa e devolução no PostgreSQL real. Eles usam transação e
+rollback, portanto não deixam os dados de teste no banco.
+
+Frase de encerramento:
+"A aplicação é a interface e a camada de regras de entrada; o banco é a
+fonte definitiva de integridade e dos cálculos. Quando cadastro, removo ou
+devolvo algo, os gatilhos atualizam os dados e a aplicação consulta o
+resultado produzido pelo PostgreSQL. Assim o comportamento não depende de
+um cálculo escondido na tela."
+
+
+PERGUNTAS RÁPIDAS QUE PODEM APARECER
+-----------------------------------
+
+P: Por que usar gatilho se o PHP já pode validar?
+R: O PHP melhora a mensagem e evita erros simples. O gatilho protege o
+   banco mesmo se outra aplicação, script ou usuário gravar diretamente.
+
+P: Por que o gatilho de disponibilidade é BEFORE e os de totais são AFTER?
+R: BEFORE recusa o INSERT inválido antes da gravação. AFTER usa a linha e
+   os vínculos já modificados para atualizar totais e contagens.
+
+P: O que acontece se a função do gatilho lançar erro?
+R: A operação SQL falha e suas alterações são revertidas. A aplicação
+   captura o SQLSTATE e mostra uma mensagem sem expor SQL ou senha.
+
+P: Por que Cliente e Fisica/Juridica usam transação?
+R: Uma pessoa precisa de duas linhas relacionadas. Ou as duas entram, ou
+   nenhuma entra. Isso evita cliente parcialmente cadastrado.
+
+P: Onde ficam as credenciais? Há proteção dos formulários?
+R: No .env local, fora do código versionado. O Laravel usa token CSRF;
+   o Blade escapa texto na saída; o repositório usa parâmetros nas consultas.
+
+P: A franquia de km cobra excedente? CPF/CNPJ tem validação matemática?
+R: Não. A franquia é armazenada, mas a função de total não usa esse campo.
+   O esquema verifica unicidade dos documentos, não seus dígitos. Essas
+   são limitações conhecidas, não funcionalidades simuladas.
+
+P: A disponibilidade considera devolução antecipada?
+R: A função original usa o período PREVISTO cadastrado. Mesmo devolvida
+   antecipadamente, a locação continua ocupando o intervalo previsto para
+   a regra de sobreposição. Preservamos esse comportamento do trabalho.
+
+P: Por que não usamos migrations para recriar as tabelas?
+R: O esquema locadora.sql e as funções/gatilhos já eram parte do trabalho.
+   Recriá-los pelo Laravel poderia mudar nomes, chaves ou regras. A aplicação
+   foi adaptada ao banco existente.

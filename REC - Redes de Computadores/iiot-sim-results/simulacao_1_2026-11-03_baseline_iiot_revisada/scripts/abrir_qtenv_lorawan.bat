@@ -1,0 +1,3 @@
+@echo off
+echo Abrindo Simulador Grafico Qtenv - LoRaWAN (IIoT)...
+wsl -d opp_env -- bash -ic "gui-lora"

@@ -1,0 +1,3 @@
+@echo off
+echo Abrindo Simulador Grafico Qtenv - 5G NR Privado (IIoT)...
+wsl -d opp_env -- bash -ic "gui-5g"

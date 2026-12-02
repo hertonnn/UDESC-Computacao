@@ -1,0 +1,7 @@
+{
+  "name": "ban2/locadora",
+  "description": "Sistema administrativo da locadora BAN2",
+  "type": "project",
+  "require": {"php": "^8.1", "ext-pdo": "*", "ext-pdo_pgsql": "*"},
+  "autoload": {"psr-4": {"App\\": "src/"}}
+}

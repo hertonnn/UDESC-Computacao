@@ -1,0 +1,127 @@
+\begin{thebibliography}{}
+
+\bibitem[{3GPP} 2020a]{3gpp38300}
+{3GPP} (2020a).
+\newblock Nr; nr and ng-ran overall description; stage 2.
+\newblock Technical Specification TS 38.300, 3rd Generation Partnership Project.
+\newblock Release 16.
+
+\bibitem[{3GPP} 2020b]{3gpp22104}
+{3GPP} (2020b).
+\newblock Service requirements for cyber-physical control applications in vertical domains.
+\newblock Technical Specification TS 22.104, 3rd Generation Partnership Project.
+\newblock Release 17.
+
+\bibitem[{3GPP} 2020c]{3gpp23501}
+{3GPP} (2020c).
+\newblock System architecture for the 5g system (5gs).
+\newblock Technical Specification TS 23.501, 3rd Generation Partnership Project.
+\newblock Release 16.
+
+\bibitem[{5G-ACIA} 2019a]{5gacia2019}
+{5G-ACIA} (2019a).
+\newblock 5g for automation in industry: Primary use cases, functions and service requirements.
+\newblock White paper, 5G Alliance for Connected Industries and Automation.
+
+\bibitem[{5G-ACIA} 2019b]{5gacia2019npn}
+{5G-ACIA} (2019b).
+\newblock 5g non-public networks for industrial scenarios.
+\newblock White paper, 5G Alliance for Connected Industries and Automation.
+
+\bibitem[Aijaz 2020]{aijaz2020}
+Aijaz, A. (2020).
+\newblock Private {5G}: The future of industrial wireless.
+\newblock {\em IEEE Industrial Electronics Magazine}, 14(4):136--145.
+
+\bibitem[Andrews et~al. 2014]{andrews2014}
+Andrews, J.~G., Buzzi, S., Choi, W., Hanly, S.~V., Lozano, A., Soong, A. C.~K., and Zhang, J.~C. (2014).
+\newblock What will 5g be?
+\newblock {\em IEEE Journal on Selected Areas in Communications}, 32(6):1065--1082.
+
+\bibitem[Ballerini et~al. 2020]{ballerini2020}
+Ballerini, M., Polonelli, T., Brunelli, D., Magno, M., and Benini, L. (2020).
+\newblock {NB-IoT} versus {LoRaWAN}: An experimental evaluation for industrial applications.
+\newblock {\em IEEE Transactions on Industrial Informatics}, 16(12):7802--7811.
+
+\bibitem[de~Nilde~Sousa 2025]{sousa2025}
+de~Nilde~Sousa, T.~K. (2025).
+\newblock Otimiza{\c{c}}{\~a}o de um sistema embarcado para rastreio de animais silvestres por meio da implementa{\c{c}}{\~a}o de um protocolo de enlace de rede sobre r{\'a}dio {LoRa}.
+\newblock Master's thesis, Programa de P{\'o}s-Gradua{\c{c}}{\~a}o em Engenharia Mecatr{\^o}nica, Universidade Federal do Rio Grande do Norte (UFRN), Natal, RN.
+
+\bibitem[de~Oliveira et~al. 2018]{oliveira2018}
+de~Oliveira, L.~R., da~Concei{\c{c}}{\~a}o, A.~F., and Neto, L. P.~S. (2018).
+\newblock Revis{\~a}o sistem{\'a}tica da literatura sobre aplica{\c{c}}{\~o}es das tecnologias {LoRa} e {LoRaWAN}.
+\newblock In {\em Anais Estendidos do VIII Simp{\'o}sio Brasileiro de Engenharia de Sistemas Computacionais (SBESC)}. SBC.
+
+\bibitem[{ITU-R} 2015]{itu2015m2083}
+{ITU-R} (2015).
+\newblock Imt vision -- framework and overall objectives of the future development of imt for 2020 and beyond.
+\newblock Recommendation ITU-R M.2083-0, International Telecommunication Union.
+
+\bibitem[Kagermann et~al. 2013]{kagermann2013}
+Kagermann, H., Wahlster, W., and Helbig, J. (2013).
+\newblock Recommendations for implementing the strategic initiative industrie 4.0: Final report of the industrie 4.0 working group.
+\newblock Technical report, acatech -- National Academy of Science and Engineering, Frankfurt am Main.
+
+\bibitem[{LoRa Alliance} 2018]{lorawan2018}
+{LoRa Alliance} (2018).
+\newblock Lorawan 1.0.3 specification.
+\newblock Technical specification, LoRa Alliance.
+
+\bibitem[{LoRa Alliance} 2026]{loraalliance_about}
+{LoRa Alliance} (2026).
+\newblock What is lorawan{\textregistered}?
+\newblock \url{https://lora-alliance.org/about-lorawan/}.
+\newblock Acesso em: 20 nov. 2026.
+
+\bibitem[Mekki et~al. 2019]{mekki2019}
+Mekki, K., Bajic, E., Chaxel, F., and Meyer, F. (2019).
+\newblock A comparative study of {LPWAN} technologies for large-scale {IoT} deployment.
+\newblock {\em ICT Express}, 5(1):1--7.
+
+\bibitem[Nardini et~al. 2020]{nardini2020}
+Nardini, G., Sabella, D., Stea, G., Thakkar, P., and Virdis, A. (2020).
+\newblock {Simu5G} -- an {OMNeT++} library for end-to-end performance evaluation of {5G} networks.
+\newblock {\em IEEE Access}, 8:181176--181191.
+
+\bibitem[Ordonez-Lucena et~al. 2019]{ordonez2019}
+Ordonez-Lucena, J., Folgueira~Chavarria, J., Contreras, L.~M., and Pastor, A. (2019).
+\newblock The use of {5G} non-public networks to support industry 4.0 scenarios.
+\newblock In {\em IEEE Conference on Standards for Communications and Networking (CSCN)}, pages 1--7, Granada, Spain.
+
+\bibitem[{Semtech} 2013]{semtech2013}
+{Semtech} (2013).
+\newblock {LoRa} modem designer's guide.
+\newblock Application Note AN1200.13, Semtech Corporation.
+
+\bibitem[Sinha et~al. 2017]{sinha2017}
+Sinha, R.~S., Wei, Y., and Hwang, S.-H. (2017).
+\newblock A survey on {LPWA} technology: {LoRa} and {NB-IoT}.
+\newblock {\em ICT Express}, 3(1):14--21.
+
+\bibitem[Sisinni et~al. 2018]{sisinni2018iiot}
+Sisinni, E., Saifullah, A., Han, S., Jennehag, U., and Gidlund, M. (2018).
+\newblock Industrial internet of things: Challenges, opportunities, and directions.
+\newblock {\em IEEE Transactions on Industrial Informatics}, 14(11):4724--4734.
+
+\bibitem[Slabicki et~al. 2018]{slabicki2018}
+Slabicki, M., Premsankar, G., and Di~Francesco, M. (2018).
+\newblock Adaptive configuration of {LoRa} networks for dense {IoT} deployments.
+\newblock In {\em IEEE/IFIP Network Operations and Management Symposium (NOMS)}, pages 1--9, Taipei, Taiwan.
+
+\bibitem[Vejlgaard et~al. 2017]{vejlgaard2017}
+Vejlgaard, B., Lauridsen, M., Nguyen, H., Kov{\'a}cs, I.~Z., Mogensen, P., and Sorensen, M. (2017).
+\newblock Coverage and capacity analysis of {Sigfox}, {LoRa}, {GPRS}, and {NB-IoT}.
+\newblock In {\em IEEE 85th Vehicular Technology Conference (VTC Spring)}, pages 1--5, Sydney, Australia.
+
+\bibitem[Wollschlaeger et~al. 2017]{wollschlaeger2017future}
+Wollschlaeger, M., Sauter, T., and Jasperneite, J. (2017).
+\newblock The future of industrial communication: Automation networks in the era of the internet of things and industry 4.0.
+\newblock {\em IEEE Industrial Electronics Magazine}, 11(1):17--27.
+
+\bibitem[Xu et~al. 2018]{xu2018survey}
+Xu, H., Yu, W., Griffith, D., and Golmie, N. (2018).
+\newblock A survey on industrial internet of things: A cyber-physical systems perspective.
+\newblock {\em IEEE Access}, 6.
+
+\end{thebibliography}

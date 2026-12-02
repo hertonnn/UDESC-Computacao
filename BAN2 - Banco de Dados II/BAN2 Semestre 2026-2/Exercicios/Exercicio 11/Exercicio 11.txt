@@ -1,0 +1,26 @@
+1) Sim, o escalonamento é serializável em conflito. O grafo de precedência não possui ciclos, indicando que é equivalente a um escalonamento serial.
+
+2) Considerando as 6 instruções totais, existem 15 planos possíveis ao intercala-las.
+
+Conflito serializáveis: São os planos onde todas as operações na variável compartilhada X de uma transação ocorrem antes das da outra. Como: r1(X); w1(X); r2(X); w2(X); r1(Y); w1(Y).
+
+Não serializáveis: São os planos em que as operações de leitura e escrita em X se cruzam, gerando ciclo no grafo. Exemplo: r1(X); r2(X); w1(X); w2(X); r1(Y); w1(Y).
+
+
+3)
+1. Não serializável, pois há um ciclo de conflito entre T1 e T3.
+2. Não serializável, pois há um ciclo de conflito entre T1 e T3.
+3. Serializável. O plano serial equivalente é T2 -> T3 -> T1.
+4. Não serializável, pois há um ciclo de conflito entre T1 e T3).
+
+
+4)
+
+S1: O grafo de precedência gerado contém as setas T3 -> T1, T1 -> T2 e T3 -> T2, o que não forma ciclos. Logo, S1 é serializável e seu plano equivalente é T3 -> T1 -> T2.
+
+S2: O grafo de precedência possui ciclos, exemplo: conflitos em Y geram setas bidirecionais T2 -> T3 e T3 -> T2. Logo, S2 não é serializável.
+
+5)
+
+S1: É visão serializável. As origens de leitura e as escritas finais das variáveis coincidem exatamente com o plano serial T1 -> T2 -> T3.
+S2: Não é visão serializável. Em S2, tanto T2 quanto T3 leem o valor inicial de Y. Em qualquer plano serial equivalente, seria impossível ambas lerem o valor inicial sem que uma lesse o valor escrito antes pela outra.

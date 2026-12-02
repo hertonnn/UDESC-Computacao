@@ -1,0 +1,3 @@
+@echo off
+echo Abrindo Simulador Grafico Qtenv - Simulacao 2 (5G NR Privado - Evolucao Ballerini 2020)...
+wsl -d opp_env -- bash -c "source ~/.nix-profile/etc/profile.d/nix.sh && source ~/.venv/bin/activate && cd /home/opp_env/iiot-sim/workspace-5g && opp_env run simu5g-1.8.0 -c 'cd \$SIMU5G_ROOT/simulations/nr/iiot_5g_sim2 && opp_run -l \$SIMU5G_ROOT/src/simu5g -l \$INET_ROOT/src/INET -n \$SIMU5G_ROOT/simulations:\$SIMU5G_ROOT/src:\$INET_ROOT/src -u Qtenv'"

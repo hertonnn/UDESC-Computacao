@@ -1,0 +1,9 @@
+config,interval_s,num_nodes,n_reps,packets_sent,packets_received,pdr_pct,e2e_delay_mean_ms,e2e_delay_stddev_ms,e2e_delay_min_ms,e2e_delay_p95_ms,e2e_delay_p99_ms,e2e_delay_max_ms,ran_mac_delay_ul_ms,harq_tx_attempts_ul,harq_err_1st_ul_pct,mac_pkt_loss_ul_pct,sinr_ul_mean_db,cqi_ul_mean,gnb_avg_served_rbs_ul,gnb_rb_occupancy_pct,app_throughput_kbps,power_model_mean_per_node_mW,energy_model_per_delivered_pkt_mJ,percentile_source
+IIoT_5G_100ms,0.1,10,1,1000,1000,100,8.551,0.188,8.29,,,8.863,4,1,0,0,35.71,13.6,0.1,0.2,25.6,37.55,3.755,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_100ms,0.1,25,1,2500,2500,100,8.633,1.919,8.254,,,47.702,4,1,0,0,31.05,12.88,0.25,0.5,64,37.57,3.757,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_100ms,0.1,50,1,5000,5000,100,8.803,2.886,8.029,,,48.563,4.018,1.003,0.3,0,24.89,11.7,0.501,1.002,128,37.62,3.762,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_100ms,0.1,100,1,10000,10000,100,8.997,3.725,8.006,,,82.702,4.016,1.0027,0.27,0,22,10.81,1.103,2.206,256,37.71,3.771,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_1s,1,10,1,100,100,100,8.551,0.189,8.29,,,8.863,4,1,0,0,35.71,13.6,0.01,0.02,2.56,26.25,26.255,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_1s,1,25,1,250,250,100,8.527,0.204,8.254,,,8.863,4,1,0,0,30.85,12.88,0.025,0.05,6.4,26.25,26.255,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_1s,1,50,1,500,500,100,8.542,0.359,8.029,,,14.029,4.012,1.002,0.2,0,24.48,11.7,0.05,0.1,12.8,26.26,26.256,invalido (recalcular a partir dos .sca/.vec)
+IIoT_5G_1s,1,100,1,1000,1000,100,8.594,0.672,8.006,,,14.687,4.012,1.002,0.2,0,21.92,10.81,0.11,0.22,25.6,26.26,26.263,invalido (recalcular a partir dos .sca/.vec)

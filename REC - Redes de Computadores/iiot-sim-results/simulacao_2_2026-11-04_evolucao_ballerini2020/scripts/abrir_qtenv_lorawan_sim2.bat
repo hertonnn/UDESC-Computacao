@@ -1,0 +1,3 @@
+@echo off
+echo Abrindo Simulador Grafico Qtenv - Simulacao 2 (LoRaWAN - Evolucao Ballerini 2020 & Multi-Gateway)...
+wsl -d opp_env -- bash -c "source ~/.nix-profile/etc/profile.d/nix.sh && source ~/.venv/bin/activate && cd /home/opp_env/iiot-sim/workspace-lorawan && opp_env run flora-1.3.2 -c 'cd /home/opp_env/iiot-sim/workspace-lorawan/flora-1.3.2/simulations && ../src/run_flora -f iiot_lorawan_sim2/omnetpp.ini -u Qtenv'"

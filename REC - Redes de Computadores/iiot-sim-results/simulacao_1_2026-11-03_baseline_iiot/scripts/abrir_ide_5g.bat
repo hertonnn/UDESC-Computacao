@@ -1,0 +1,3 @@
+@echo off
+echo Abrindo IDE Eclipse OMNeT++ - Workspace 5G (Simu5G)...
+wsl -d opp_env -- bash -ic "ide-5g"
