@@ -84,7 +84,7 @@ Esta pasta serve como um índice centralizado de trabalhos acadêmicos (TCCs, di
 
 ### Análise do desempenho de protocolos para privacidade no DNS
 - **Autor(es)/Ano:** Guilherme Roberto Utech (Orientador: Rafael Rodrigues Obelheiro) / 2022
-- **Disciplinas:** ETI
+- **Disciplinas:** ETI, REC
 - **Link Oficial:** [https://repositorio.udesc.br/handle/UDESC/16653](https://repositorio.udesc.br/handle/UDESC/16653)
 
 ### Análise, consultoria e desenvolvimento de softwares
@@ -124,11 +124,16 @@ Esta pasta serve como um índice centralizado de trabalhos acadêmicos (TCCs, di
 
 ### Uso de bancos de dados NOSQL como solução híbrida para armazenar informações cicloviárias
 - **Autor(es)/Ano:** Leandro Gava Destro (Orientador: Fabiano Baldo) / 2013
-- **Disciplinas:** BAN1
+- **Disciplinas:** BAN1, BAN2
 - **Link Oficial:** [https://repositorio.udesc.br/handle/UDESC/13101](https://repositorio.udesc.br/handle/UDESC/13101)
 
 ### Avaliação da usabilidade do ambiente do aluno no adaptweb utilizando heurística e questionário de satisfação
 - **Autor(es)/Ano:** Frank William Schwanz (Orientadora: Isabela Gasparini) / 2006
-- **Disciplinas:** IHC
+- **Disciplinas:** IHC, OEAD
 - **Link Oficial:** [https://repositorio.udesc.br/handle/UDESC/18361](https://repositorio.udesc.br/handle/UDESC/18361)
+
+### Avaliação da colaboratividade de ambientes e-learning
+- **Autor(es)/Ano:** Joel Marek (Orientadora: Avanilde Kemczinski) / 2007
+- **Disciplinas:** OEAD, OINE
+- **Link Oficial:** [https://repositorio.udesc.br/handle/UDESC/18419](https://repositorio.udesc.br/handle/UDESC/18419)
 

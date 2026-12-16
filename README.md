@@ -30,9 +30,9 @@ Temos também uma aba dedicada à indexação de trabalhos de conclusão de curs
 
 obs: Essa relevância não é a relevância da disciplina no curso, e sim a quantidade e qualidade do material no presente repositório.
 # 2026/2
-- PIM: Processamento de Imagens 🎓
-- REC: Redes de Computadores
-- BAN II: Banco de Dados 2 📌
+- PIM: Processamento de Imagens 📌 🎓
+- REC: Redes de Computadores 📌 🎓
+- BAN II: Banco de Dados 2 📌 🎓
 - ACT: Automação e Controle  🎓
 - SDI: Sistemas Distríbuidos
 # 2026/1
@@ -84,8 +84,8 @@ obs: Essa relevância não é a relevância da disciplina no curso, e sim a quan
 # OPTATIVAS
 - OTAG - Tópicos Especiais em Aplicações Gráficas 📌 🎓
 - ODAW - Desenvolvimento de Aplicações na Web 📌 🎓
-- OINE: Informática na Educação
-- OEAD: Educação a Distância
+- OINE: Informática na Educação 📌 🎓
+- OEAD: Educação a Distância 📌 🎓
 - OGMR: Gerência e Mobilidade em Redes
 - OTES06: Programação de Dispositivos Móveis
 
