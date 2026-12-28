@@ -307,6 +307,19 @@ Nos últimos doze anos, a produção científica da instituição aumentou mais 
 
 ![Localização do CCT da UDESC](utils/img/img_loc.jpeg)
 
+```geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "UDESC Joinville (CCT)" },
+      "geometry": { "type": "Point", "coordinates": [-48.8551546, -26.2535072] }
+    }
+  ]
+}
+```
+
 Localizado em uma área de 67 mil metros quadrados, o Centro de Ciências Tecnológicas (CCT) é o maior dos 12 centros da Udesc espalhados pelo Estado. A estrutura conta com 16 edificações, incluindo Biblioteca, Centro de Convivência, Oficina, Ginásio de Esportes, além de cem laboratórios equipados com os mais modernos aparelhos, entre eles supermicroscópios e até uma fábrica experimental, considerada uma das maiores do gênero no Sul do Brasil.
 
 - [UDESC CCT](https://www.udesc.br/cct)
