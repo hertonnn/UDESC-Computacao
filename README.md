@@ -1,4 +1,17 @@
 # BCC - UDESC 📚🧑🏻‍💻
+
+[![Último commit](https://img.shields.io/github/last-commit/hertonnn/UDESC-Computacao?label=%C3%BAltimo%20commit)](https://github.com/hertonnn/UDESC-Computacao/commits)
+![Tamanho do repositório](https://img.shields.io/github/repo-size/hertonnn/UDESC-Computacao?label=tamanho)
+[![Stars](https://img.shields.io/github/stars/hertonnn/UDESC-Computacao?style=flat)](https://github.com/hertonnn/UDESC-Computacao/stargazers)
+[![Licença](https://img.shields.io/github/license/hertonnn/UDESC-Computacao?label=licen%C3%A7a)](LICENSE)
+
+![Python](https://img.shields.io/badge/Python-3776AB)
+![Java](https://img.shields.io/badge/Java-ED8B00)
+![C](https://img.shields.io/badge/C-555555)
+![Haskell](https://img.shields.io/badge/Haskell-5D4F85)
+![PHP](https://img.shields.io/badge/PHP-777BB4)
+![Assembly](https://img.shields.io/badge/Assembly-6E4C13)
+
 ![Cena do filme Matrix](utils/img/img_matrix.gif)
 
 Este repositório contém grande parte do conteúdo da grade curricular do curso de Bacharelado em Ciência da Computação na 
