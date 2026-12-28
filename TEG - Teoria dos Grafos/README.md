@@ -34,7 +34,7 @@ Complementar:
 - 11.) WILSON, R.J. Introduction to Graph Theory. John Wiley & Sons Inc., 1985
 - 12.) BOAVENTURA NETTO , P. O. Grafos: Teoria, Modelos, Algoritmos. Edgard Blucher, SP, quinta edição
 
-- [USP_Teoria_dos_Grafos](www.ime.usp.br/~pf/teoriadosgrafos)
+- [USP_Teoria_dos_Grafos](https://www.ime.usp.br/~pf/teoriadosgrafos)
 - [Vários livros podem ser acessados np formato eletrônico UDESC](https://www.udesc.br/bu/acervos/ebook)
 - [Wik_TEG](https://pt.wikipedia.org/wiki/Teoria_dos_grafos)
 
