@@ -25,68 +25,146 @@ Temos também uma aba dedicada à indexação de trabalhos de conclusão de curs
 > [!NOTE]
 > Essa relevância não é a relevância da disciplina no curso, e sim a quantidade e qualidade do material no presente repositório.
 
-## 2026/2
-- PIM: Processamento de Imagens 📌 🎓
-- REC: Redes de Computadores 📌 🎓
-- BAN II: Banco de Dados 2 📌 🎓
-- ACT: Automação e Controle  🎓
-- SDI: Sistemas Distribuídos
-## 2026/1
-- CGR: Computação Gráfica  🎓
-- PES: Pesquisa Operacional 🎓
-- ODAW: Desenvolvimento de Aplicações na Web 📌 🎓
-- IHC: Interação Humano Computador 📌 🎓
-## 2025/2
-- COM: Compiladores 🎓
-- CAL: Complexidade de Algoritmos 📌 🎓
-- MFO: Métodos Formais 📌 🎓
-- SOFT: Engenharia de Software 🎓
-- ETI: Ética em Informática 🎓
-## 2025/1
-- SOP: Sistemas Operacionais 🎓
-- BAN1: Bancos de Dados I 📌 🎓
-- TEC: Teoria da Computação 📌 🎓
-- AMS: Análise e Modelagem de Sistemas 📌 🎓
-## 2024/2
-- LFA: Linguagens Formais e Autômatos 🎓
-- EDA II: Estrutura de Dados 2  🎓
-- AOC: Arquitetura e Organização de Computadores 🎓
-- EMI: Empreendedorismo em Informática 🎓
-- TEG: Teoria dos Grafos 🎓
-## 2024/1
-- POO: Programação Orientada a Objetos 🎓
-- ANN: Análise Numérica 🎓
-- MEP: Metodologia de Pesquisa ⏳
-## 2023/1
-- CDI II: Cálculo Diferencial e Integral 2 📌
-- EDA: Estrutura de Dados 📌 🎓
-- AMS: Análise e Modelagem de Sistemas 🎓
-- EST: Probabilidade e Estatística ⏳ 🎓
-- SID: Sistemas Digitais 🎓
-## 2022/2
-- ECC: Eletrônica para Ciência da Computação ⏳
-- LPG: Linguagem de Programação 
-- MDI: Matemática Discreta 📌 🎓
-- ALI: Álgebra Linear 🎓
-- CDI I: Cálculo Diferencial e Integral
-## 2022/1
-- GAN: Geometria Analítica 📌 🎓
-- ICD: Introdução ao Cálculo Diferencial e Integral 📌
-- TGS: Teoria Geral de Sistemas ⏳
-- LMA: Lógica Matemática ⏳
-- PFN: Programação Funcional  🎓
-- AGT: Algoritmos ⏳
+## Disciplinas
 
-## Optativas
-- OTAG - Tópicos Especiais em Aplicações Gráficas 📌 🎓
-- ODAW - Desenvolvimento de Aplicações na Web 📌 🎓
-- OINE: Informática na Educação 📌 🎓
-- OEAD: Educação a Distância 📌 🎓
-- OGMR: Gerência e Mobilidade em Redes
-- OTES06: Programação de Dispositivos Móveis
+Clique em um semestre para abrir ou fechar a lista. As siglas com link levam à pasta da disciplina.
 
-## Outros
-- ENG - English ⏳
+<details open>
+<summary><b>2026/2</b> (5 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [PIM](<PIM - Processamento de Imagens/README.md>) | Processamento de Imagens | 📌 🎓 |
+| [REC](<REC - Redes de Computadores/README.md>) | Redes de Computadores | 📌 🎓 |
+| [BAN II](<BAN2 - Banco de Dados II/README.md>) | Banco de Dados 2 | 📌 🎓 |
+| [ACT](<ACT - Automação e Controle/README.md>) | Automação e Controle | 🎓 |
+| [SDI](<SDI - Sistemas Distríbuidos/>) | Sistemas Distribuídos |  |
+
+</details>
+
+<details>
+<summary><b>2026/1</b> (4 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [CGR](<CGR - Computação Gráfica/README.md>) | Computação Gráfica | 🎓 |
+| [PES](<PES - Pesquisa Operacional/README.md>) | Pesquisa Operacional | 🎓 |
+| [ODAW](<ODAW - Desenvolvimento de Aplicações na Web/readme.md>) | Desenvolvimento de Aplicações na Web | 📌 🎓 |
+| [IHC](<IHC - Interação Humano Computador/README.md>) | Interação Humano Computador | 📌 🎓 |
+
+</details>
+
+<details>
+<summary><b>2025/2</b> (5 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [COM](<COM - Compiladores/readme.md>) | Compiladores | 🎓 |
+| [CAL](<CAL - Complexidade de Algoritmos/readme.md>) | Complexidade de Algoritmos | 📌 🎓 |
+| [MFO](<MFO - Métodos Formais/readme.md>) | Métodos Formais | 📌 🎓 |
+| [SOFT](<SOFT - Engenharia de Software/README.md>) | Engenharia de Software | 🎓 |
+| [ETI](<ETI - Ética em Informática/readme.md>) | Ética em Informática | 🎓 |
+
+</details>
+
+<details>
+<summary><b>2025/1</b> (4 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [SOP](<SOP - Sistemas Operacionais/README.md>) | Sistemas Operacionais | 🎓 |
+| [BAN1](<BAN1 - Banco de Dados I/README.md>) | Bancos de Dados I | 📌 🎓 |
+| [TEC](<TEC - Teoria da Computação/README.md>) | Teoria da Computação | 📌 🎓 |
+| [AMS](<AMS - Análise e Modelagem de Sistemas/README.md>) | Análise e Modelagem de Sistemas | 📌 🎓 |
+
+</details>
+
+<details>
+<summary><b>2024/2</b> (5 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [LFA](<LFA - Linguagens Formais de Autômatos/README.md>) | Linguagens Formais e Autômatos | 🎓 |
+| [EDA II](<EDA II - Estrutura de Dados 2/README.md>) | Estrutura de Dados 2 | 🎓 |
+| [AOC](<AOC - Arquitetura e Organização de Computadores/README.md>) | Arquitetura e Organização de Computadores | 🎓 |
+| [EMI](<EMI - Empreendedorismo em Informática/README.md>) | Empreendedorismo em Informática | 🎓 |
+| [TEG](<TEG - Teoria dos Grafos/README.md>) | Teoria dos Grafos | 🎓 |
+
+</details>
+
+<details>
+<summary><b>2024/1</b> (3 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [POO](<POO - Programação Orientada a Objetos/README.md>) | Programação Orientada a Objetos | 🎓 |
+| [ANN](<ANN - Análise Numérica/README.md>) | Análise Numérica | 🎓 |
+| MEP | Metodologia de Pesquisa | ⏳ |
+
+</details>
+
+<details>
+<summary><b>2023/1</b> (5 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [CDI II](<CDI II - Cálculo Diferencial e Integral 2/README.md>) | Cálculo Diferencial e Integral 2 | 📌 |
+| [EDA](<EDA - Estrutura de Dados/README.md>) | Estrutura de Dados | 📌 🎓 |
+| [AMS](<AMS - Análise e Modelagem de Sistemas/README.md>) | Análise e Modelagem de Sistemas | 🎓 |
+| [EST](<EST - Estatística/README.md>) | Probabilidade e Estatística | ⏳ 🎓 |
+| [SID](<SID - Sistemas Digitais/README.md>) | Sistemas Digitais | 🎓 |
+
+</details>
+
+<details>
+<summary><b>2022/2</b> (5 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| ECC | Eletrônica para Ciência da Computação | ⏳ |
+| [LPG](<LPG - Linguagem de Programação/>) | Linguagem de Programação |  |
+| [MDI](<MDI - Matemática Discreta/README.md>) | Matemática Discreta | 📌 🎓 |
+| [ALI](<ALI - Álgebra Linear/README.md>) | Álgebra Linear | 🎓 |
+| [CDI I](<CDI - Cálculo Diferencial e Integral/README.md>) | Cálculo Diferencial e Integral |  |
+
+</details>
+
+<details>
+<summary><b>2022/1</b> (6 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [GAN](<GAN - Geometria Análitica/README.md>) | Geometria Analítica | 📌 🎓 |
+| [ICD](<ICD - Introdução ao Cálculo Diferencial e Integral/README.md>) | Introdução ao Cálculo Diferencial e Integral | 📌 |
+| TGS | Teoria Geral de Sistemas | ⏳ |
+| LMA | Lógica Matemática | ⏳ |
+| [PFN](<PFN - Programação Funcional/README.md>) | Programação Funcional | 🎓 |
+| AGT | Algoritmos | ⏳ |
+
+</details>
+
+<details>
+<summary><b>Optativas</b> (6 disciplinas)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [OTAG](<OTAG - Tópicos Especiais em Aplicações Gráficas/readme.md>) | Tópicos Especiais em Aplicações Gráficas | 📌 🎓 |
+| [ODAW](<ODAW - Desenvolvimento de Aplicações na Web/readme.md>) | Desenvolvimento de Aplicações na Web | 📌 🎓 |
+| [OINE](<OINE - Informática na Educação/README.md>) | Informática na Educação | 📌 🎓 |
+| [OEAD](<OEAD - Educação a Distância/README.md>) | Educação a Distância | 📌 🎓 |
+| [OGMR](<OGMR - Gerência e Mobilidade em Redes/>) | Gerência e Mobilidade em Redes |  |
+| [OTES06](<OTES06 - Programação de Dispositivos Móveis/>) | Programação de Dispositivos Móveis |  |
+
+</details>
+
+<details>
+<summary><b>Outros</b> (1 disciplina)</summary>
+
+| Sigla | Disciplina | Material |
+| :---- | :--------- | :------: |
+| [ENG](<ENG - English/README.md>) | English | ⏳ |
+
+</details>
 
 ## Sobre mim
 
