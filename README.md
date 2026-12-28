@@ -185,6 +185,110 @@ Clique em um semestre para abrir ou fechar a lista. As siglas com link levam à 
 
 </details>
 
+## Mapa de pré-requisitos
+
+Da 1ª à 7ª fase, segundo o [currículo vigente a partir de 2025/1](https://www.joinville.udesc.br/portal/ensino/graduacao/ciencia_computacao/disciplinas_2025_1.php). Em verde, as disciplinas com material documentado (📌) neste repositório.
+
+<details>
+<summary><b>Ver o diagrama</b></summary>
+
+```mermaid
+flowchart LR
+  subgraph F1["1ª fase"]
+    AGT["AGT"]
+    GAN["GAN"]
+    ICD["ICD"]
+    LMA["LMA"]
+    PFN["PFN"]
+    TGS["TGS"]
+  end
+  subgraph F2["2ª fase"]
+    ALI["ALI"]
+    CDI1["CDI I"]
+    LPG["LPG"]
+    MDI["MDI"]
+    SID["SID"]
+  end
+  subgraph F3["3ª fase"]
+    AMS["AMS"]
+    AOC["AOC"]
+    CDI2["CDI II"]
+    EDA1["EDA"]
+    EST["EST"]
+    POO["POO"]
+  end
+  subgraph F4["4ª fase"]
+    ANN["ANN"]
+    EDA2["EDA II"]
+    LFA["LFA"]
+    MEP["MEP"]
+    SOP["SOP"]
+    TEG["TEG"]
+  end
+  subgraph F5["5ª fase"]
+    BAN1["BAN1"]
+    CAL["CAL"]
+    CGR["CGR"]
+    COM["COM"]
+    REC["REC"]
+    SOFT["SOFT"]
+  end
+  subgraph F6["6ª fase"]
+    BAN2["BAN II"]
+    IHC["IHC"]
+    PIM["PIM"]
+    SDI["SDI"]
+    TEC["TEC"]
+  end
+  subgraph F7["7ª fase"]
+    ACT["ACT"]
+    IAR["IAR"]
+    MFO["MFO"]
+    PES["PES"]
+    SEC["SEC"]
+  end
+  GAN --> ALI
+  ICD --> CDI1
+  AGT --> LPG
+  LMA --> MDI
+  AGT & LMA --> SID
+  LPG --> AMS
+  SID & LPG --> AOC
+  CDI1 --> CDI2
+  LPG --> EDA1
+  CDI1 --> EST
+  AGT --> POO
+  CDI2 & LPG --> ANN
+  EDA1 --> EDA2
+  LPG & MDI --> LFA
+  TGS --> MEP
+  AOC & EDA1 --> SOP
+  EDA1 --> TEG
+  LPG & MDI --> BAN1
+  TEG --> CAL
+  ALI & EDA1 --> CGR
+  EDA1 & LFA --> COM
+  AOC & EDA1 --> REC
+  AMS & POO --> SOFT
+  BAN1 --> BAN2
+  AMS & EDA1 --> IHC
+  ALI & ANN & TEG --> PIM
+  SOP --> SDI
+  LFA --> TEC
+  AOC & CGR --> ACT
+  CAL --> IAR
+  LFA & PFN --> MFO
+  TEG --> PES
+  REC & SOP --> SEC
+  classDef doc fill:#1a7f37,stroke:#116329,color:#ffffff
+  class PIM,REC,BAN2,IHC,CAL,MFO,BAN1,TEC,AMS,CDI2,EDA1,MDI,GAN,ICD doc
+```
+
+</details>
+
+> [!NOTE]
+> IAR (Inteligência Artificial) e SEC (Segurança Computacional) ainda não têm material aqui. IHC aparece no currículo atual como IHU. As unidades de extensão (UCE), as optativas, EMI, ETI e o TCC ficaram fora do diagrama.
+
 ## Sobre mim
 
 ![Captura de tela do meu site pessoal](utils/img/img_site2.png)
