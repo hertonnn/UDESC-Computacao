@@ -1,0 +1,42 @@
+name: Verificar links
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.md", ".github/workflows/links.yml"]
+  pull_request:
+    paths: ["**.md", ".github/workflows/links.yml"]
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ARQUIVOS: "README.md CONTRIBUTING.md './utils/academic research/README.md' './*/README.md' './*/readme.md'"
+  # Modelos ainda não preenchidos no README de SOP
+  IGNORAR: "--exclude '/URL$' --exclude '/caminho/arquivo\\.pdf$'"
+
+jobs:
+  locais:
+    name: Arquivos do repositório
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }} ${{ env.IGNORAR }} ${{ env.ARQUIVOS }}
+          fail: true
+
+  externos:
+    name: Sites externos
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --root-dir ${{ github.workspace }} --scheme https --scheme http --max-retries 2 --accept 200..=299,401,403,429 ${{ env.IGNORAR }} ${{ env.ARQUIVOS }}
+          fail: false

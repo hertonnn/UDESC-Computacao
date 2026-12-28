@@ -8,7 +8,8 @@
 
 [![Último commit](https://img.shields.io/github/last-commit/hertonnn/UDESC-Computacao?label=%C3%BAltimo%20commit)](https://github.com/hertonnn/UDESC-Computacao/commits)
 ![Tamanho do repositório](https://img.shields.io/github/repo-size/hertonnn/UDESC-Computacao?label=tamanho)
-[![Stars](https://img.shields.io/github/stars/hertonnn/UDESC-Computacao?style=flat)](https://github.com/hertonnn/UDESC-Computacao/stargazers)
+[![Stars](https://img.shields.io/github/stars/hertonnn/UDESC-Computacao?style=flat)](https://github.com/hertonnn/UDESC-Computacao)
+[![Verificar links](https://github.com/hertonnn/UDESC-Computacao/actions/workflows/links.yml/badge.svg)](https://github.com/hertonnn/UDESC-Computacao/actions/workflows/links.yml)
 [![Licença](https://img.shields.io/github/license/hertonnn/UDESC-Computacao?label=licen%C3%A7a)](LICENSE)
 
 ![Python](https://img.shields.io/badge/Python-3776AB)
