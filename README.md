@@ -27,6 +27,7 @@ bem como trabalhos, projetos, materiais usados e arquivos diversos meus.
 > [!IMPORTANT]
 > **Quer contribuir com este repositório?**
 > Entre em contato, compartilhe conteúdos e ajude a **enriquecer ainda mais esta base de conhecimento** 📚🤝
+> Veja como no [guia de contribuição](CONTRIBUTING.md).
 
 Temos também uma aba dedicada à indexação de trabalhos de conclusão de curso e afins da UDESC. Saiba mais na pasta [utils/academic research](<utils/academic research/README.md>).
 

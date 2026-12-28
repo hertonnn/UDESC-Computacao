@@ -1,0 +1,44 @@
+name: Enviar material
+description: Compartilhe provas, listas, resumos ou trabalhos de uma disciplina
+title: "[Material] "
+body:
+  - type: input
+    id: disciplina
+    attributes:
+      label: Disciplina
+      placeholder: "Ex.: BAN2 - Banco de Dados II"
+    validations:
+      required: true
+  - type: input
+    id: semestre
+    attributes:
+      label: Semestre
+      placeholder: "Ex.: 2026/2"
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de material
+      options:
+        - Prova antiga
+        - Lista de exercícios
+        - Resumo ou anotação
+        - Trabalho ou projeto
+        - Slides ou livro
+        - Correção de conteúdo
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: conteudo
+    attributes:
+      label: Material
+      description: Descreva o material e anexe os arquivos ou cole um link.
+    validations:
+      required: true
+  - type: checkboxes
+    id: permissao
+    attributes:
+      label: Confirmação
+      options:
+        - label: O material é meu ou tenho permissão para compartilhá-lo.
+          required: true
