@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-label="Ciência da Computação, UDESC Joinville">
+  <rect x="1" y="1" width="998" height="198" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="50" y="62" font-family="Consolas, Menlo, monospace" font-size="20" fill="#3fb950">$ cd UDESC-Computacao</text>
+  <text x="50" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f0f6fc">Ciência da Computação</text>
+  <text x="50" y="158" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#9198a1">UDESC Joinville · materiais, trabalhos e projetos do curso</text>
+</svg>

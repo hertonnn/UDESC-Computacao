@@ -1,5 +1,11 @@
 # BCC - UDESC 📚🧑🏻‍💻
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="utils/img/banner_escuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="utils/img/banner_claro.svg">
+  <img alt="Ciência da Computação, UDESC Joinville" src="utils/img/banner_claro.svg">
+</picture>
+
 [![Último commit](https://img.shields.io/github/last-commit/hertonnn/UDESC-Computacao?label=%C3%BAltimo%20commit)](https://github.com/hertonnn/UDESC-Computacao/commits)
 ![Tamanho do repositório](https://img.shields.io/github/repo-size/hertonnn/UDESC-Computacao?label=tamanho)
 [![Stars](https://img.shields.io/github/stars/hertonnn/UDESC-Computacao?style=flat)](https://github.com/hertonnn/UDESC-Computacao/stargazers)
