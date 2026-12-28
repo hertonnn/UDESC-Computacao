@@ -5,15 +5,9 @@ Este repositório contém grande parte do conteúdo da grade curricular do curso
 Universidade do Estado de Santa Catarina - UDESC, contendo as principais disciplinas, 
 bem como trabalhos, projetos, materiais usados e arquivos diversos meus.
 
----
-
-> ⚠️ **Atenção**  
-> Quer contribuir com este repositório?  
-> Entre em contato, compartilhe conteúdos e ajude a **enriquecer ainda mais esta base de conhecimento** 📚🤝  
-
----
-
-
+> [!IMPORTANT]
+> **Quer contribuir com este repositório?**
+> Entre em contato, compartilhe conteúdos e ajude a **enriquecer ainda mais esta base de conhecimento** 📚🤝
 
 Temos também uma aba dedicada à indexação de trabalhos de conclusão de curso e afins da UDESC. Saiba mais na pasta [utils/academic research](<utils/academic research/README.md>).
 
@@ -28,7 +22,9 @@ Temos também uma aba dedicada à indexação de trabalhos de conclusão de curs
 | `+∞`  |  `✨` | O suprassumo da UDESC! (Subjetivo) |
 
 
-obs: Essa relevância não é a relevância da disciplina no curso, e sim a quantidade e qualidade do material no presente repositório.
+> [!NOTE]
+> Essa relevância não é a relevância da disciplina no curso, e sim a quantidade e qualidade do material no presente repositório.
+
 ## 2026/2
 - PIM: Processamento de Imagens 📌 🎓
 - REC: Redes de Computadores 📌 🎓
