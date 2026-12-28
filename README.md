@@ -289,7 +289,7 @@ flowchart LR
 </details>
 
 > [!NOTE]
-> IAR (Inteligência Artificial) e SEC (Segurança Computacional) ainda não têm material aqui. IHC aparece no currículo atual como IHU. As unidades de extensão (UCE), as optativas, EMI, ETI e o TCC ficaram fora do diagrama.
+> As unidades de extensão (UCE), as optativas, EMI, ETI e o TCC ficaram fora do diagrama.
 
 ## Sobre mim
 
