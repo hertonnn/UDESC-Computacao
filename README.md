@@ -317,6 +317,14 @@ Nos últimos doze anos, a produção científica da instituição aumentou mais 
       "type": "Feature",
       "properties": { "name": "UDESC Joinville (CCT)" },
       "geometry": { "type": "Point", "coordinates": [-48.8551546, -26.2535072] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "stroke-opacity": 0, "fill-opacity": 0 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-49.005, -26.373], [-48.705, -26.373], [-48.705, -26.133], [-49.005, -26.133], [-49.005, -26.373]]]
+      }
     }
   ]
 }
